@@ -1,0 +1,4 @@
+Length units and currency symbol:
+• Compare by length: centimetres (cm) and metres (m), with savings per metre.
+• Prices and savings show your region's currency symbol (e.g. €, $).
+• Settings → Currency: keep it automatic or type your own symbol (up to 4 characters), or leave it empty to hide it.

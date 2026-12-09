@@ -160,10 +160,10 @@ persists across restart; Automatic restores region symbol.
 - [x] T023 [P] Add a Compare preview with `€` in
       `main/ui/compare/CompareScreenPreviews.kt` and update the
       `PriceGrabAppPreview` parameters.
-- [ ] T024 Full gate from `android/`: `lintDebug`, `detekt`,
+- [x] T024 Full gate from `android/`: `lintDebug`, `detekt`,
       `testDebugUnitTest`, `jacocoTestReport`, `connectedDebugAndroidTest`.
-- [ ] T025 Manual [quickstart.md](./quickstart.md) on Marco's device.
-- [ ] T026 Release prep **AM** (with 009): 0.1.14 / versionCode 15,
+- [x] T025 Manual [quickstart.md](./quickstart.md) on Marco's device.
+- [x] T026 Release prep **AM** (with 009): 0.1.14 / versionCode 15,
       changelogs `15.txt` en/es mentioning length units and currency,
       `docs/fdroid.md`, `docs/project-status.md`, ledger AL / AM.
 - [ ] T027 After `v0.1.14`: comment on issues #56 and #57 and close them.

@@ -533,6 +533,26 @@ custom symbol in Settings), requested in
 Cadence: PR AK → PR AL → PR AM (release cut shared with feature 009, target
 **0.1.14**). See [`specs/010-currency-symbol/`](../../specs/010-currency-symbol/).
 
+### PR AJ — `feat/035-length-units-impl` *(feature 009 — implementation)*
+
+Length dimension (display scale 100) with `cm` and `m`, savings per m,
+incompatible-units copy mentions length, JVM + instrumented tests
+([#72](https://github.com/mablanco/pricegrab/pull/72)).
+
+### PR AL — `feat/036-currency-symbol-impl` *(feature 010 — implementation)*
+
+`MoneyFormatter` affixes from the locale's currency pattern, currency
+preference in the existing appearance DataStore file, `LocalCurrencySymbol`,
+symbol in the price field label and the savings line, Settings Currency
+section, JVM + instrumented tests
+([#74](https://github.com/mablanco/pricegrab/pull/74)).
+
+### PR AM — `chore/037-fdroid-doc-sync-v0.1.14` *(features 009 + 010 — release cut)*
+
+versionCode 15 / **0.1.14**, changelogs en/es for code 15, `docs/fdroid.md`
++ `docs/project-status.md`. No icon regen. Tag `v0.1.14` from `main`, then
+close issues #56 and #57.
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo
