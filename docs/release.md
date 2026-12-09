@@ -82,9 +82,12 @@ For every public release:
    [`fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`](../fastlane/metadata/android/en-US/changelogs)
    and the matching `es-ES/changelogs/<versionCode>.txt`. Keep each
    under **500 characters**; F-Droid truncates beyond that.
-3. **Open a release PR** with the version + changelog edits. Wait for
+3. **Update the README**: the release link under "Estado del proyecto" /
+   "Project status" and the "Incluye" / "Includes" feature list, in both
+   languages.
+4. **Open a release PR** with the version, changelog and README edits. Wait for
    CI to go green and merge it into `main`.
-4. **Tag** the merge commit on `main` and push:
+5. **Tag** the merge commit on `main` and push:
 
    ```bash
    git checkout main
@@ -93,7 +96,7 @@ For every public release:
    git push origin v0.1.0
    ```
 
-5. The `Signed release APK` job in `android-ci.yml` will:
+6. The `Signed release APK` job in `android-ci.yml` will:
    - Fail fast if the tagged commit is not on `main`
      (`git merge-base --is-ancestor`), so a tag on a feature branch
      never gets signed.
@@ -106,7 +109,7 @@ For every public release:
    Pre-release tags (`v0.1.0-rc1`, `v0.1.0-beta1`, `v0.1.0-alpha1`)
    are automatically marked as pre-releases by the workflow.
 
-6. Once the Release page exists, smoke-test the published APK:
+7. Once the Release page exists, smoke-test the published APK:
    `adb install pricegrab-v0.1.0.apk` on a device that has not had the
    debug build installed (or uninstall the debug build first — debug
    and release are signed differently so they cannot be replaced
