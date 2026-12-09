@@ -553,6 +553,14 @@ versionCode 15 / **0.1.14**, changelogs en/es for code 15, `docs/fdroid.md`
 + `docs/project-status.md`. No icon regen. Tag `v0.1.14` from `main`, then
 close issues #56 and #57.
 
+### PR AN — `011-more-offers` *(feature 011 — planning only)*
+
+Spec + plan + research + data-model + contracts + quickstart + tasks for up
+to six offers with a remove control on each offer, requested in
+[#81](https://github.com/mablanco/pricegrab/issues/81). No Android source.
+Cadence: PR AN → PR AO → PR AP (release cut, target **0.1.15**). See
+[`specs/011-more-offers/`](../../specs/011-more-offers/).
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo

@@ -10,7 +10,7 @@
 |-------|--------|
 | App version | **0.1.14** (`versionCode` **15**) |
 | Latest tag / Release | Tag **`v0.1.14`** after merge of release-prep + tag from `main` (previous: [`v0.1.13`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.13)) |
-| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/010-currency-symbol` (shipping in 0.1.14 with 009; pick next via backlog) |
+| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/011-more-offers` (planning; issue #81). 009 + 010 shipped in 0.1.14 |
 | Distribution | **F-Droid Mode B** + **GitHub Releases**; **not** on Google Play |
 | F-Droid package | https://f-droid.org/packages/com.mablanco.pricegrab/ — **suggested 0.1.13** as of 2026-12-09 (also lists 0.1.12 / 0.1.11; first publish was **v0.1.5**) |
 | Owner | Marco Antonio Blanco — chat in Spanish; engineering artifacts in English |
@@ -63,10 +63,11 @@ Global PR letter ledger lives in `specs/001-unit-price-comparison/tasks.md`.
 | 008 | AD | AE | AF → v0.1.11 |
 | 009 | AI | AJ | AM → v0.1.14 (with 010) |
 | 010 | AK | AL | AM → v0.1.14 (with 009) |
+| 011 | AN | AO | AP → v0.1.15 (planned) |
 | hardening | — | #60, #62 | AG → v0.1.12 |
 | toolchain | — | #69 | AH → v0.1.13 |
 
-Next free letter after **AM**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
+Next free letter after **AN**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
 
 **Version policy cue for agents**: When a later feature would warrant a
 **MINOR** bump (0.2.0+), **prompt Marco** before choosing the version —

@@ -2,7 +2,8 @@
 
 **Feature Branch**: `011-more-offers`
 **Created**: 2026-12-09
-**Status**: Draft
+**Status**: Planning (2026-12-09) — plan, research, data-model,
+contracts, quickstart and tasks on branch `011-more-offers`
 **Input**: User description: "Raise the offer limit beyond three, per GitHub
 issue #81: 'It would be nice if we could add much more offers, not just 3.
 In some cases, we may want to compare quite a lot of products, sometimes
@@ -156,9 +157,10 @@ scrolling and announced with its offer letter, and nothing is clipped.
    three offers.
 4. **Given** TalkBack is on,
    **When** the shopper removes an offer,
-   **Then** the removal is announced and focus moves to a sensible place
-   (the offer that took its position, or the previous one if it was the
-   last), not to the top of the screen.
+   **Then** focus moves to a sensible place (the offer that took its
+   position, or the previous one if it was the last), not to the top of
+   the screen; when the removed offer had values, the Undo message
+   ("Offer C removed") is announced too.
 5. **Given** font scale at 200%,
    **When** the compact or adaptive offer layout is shown,
    **Then** each remove control is a full-size touch target and does not
