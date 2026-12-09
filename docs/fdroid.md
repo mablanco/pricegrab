@@ -83,9 +83,9 @@ Repo: https://github.com/mablanco/pricegrab.git
 Binaries: https://github.com/mablanco/pricegrab/releases/download/v%v/app-release.apk
 
 Builds:
-  - versionName: 0.1.13
-    versionCode: 14
-    commit: 400d087eec7fdd47047243ce8f35925754f7b1e2
+  - versionName: 0.1.14
+    versionCode: 15
+    commit: 2850c1dade4504c16d4c772b791396e2da9e6052
     subdir: android/app
     gradle:
       - yes
@@ -94,8 +94,8 @@ AllowedAPKSigningKeys: 70a9709ce5a4829668d9d50411b959bb90ad2e19d02e2069ad0ff3528
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.13
-CurrentVersionCode: 14
+CurrentVersion: 0.1.14
+CurrentVersionCode: 15
 ```
 
 **Why these fields.**
@@ -421,7 +421,15 @@ What it took to get to the current state, in chronological order:
     and with Gradle 9 via `gradlew-fdroid` (9.9.0 is in the
     gradle-transparency-log). Same signing key, same Mode B contract.
     If verification fails, diff with `diffoscope` before touching
-    anything else.
+    anything else. Outcome: tagged 2026-12-01, verified and published by
+    F-Droid on 2026-12-04.
+18. **Upstream playbook sync for v0.1.14** (2026-12-09): features 009
+    (length units cm / m, #72) and 010 (currency symbol, #74) land on
+    `main`; this PR AM bumps to `0.1.14` / `versionCode` 15 and en/es
+    changelogs for code 15. No icon regen, no build config change. The
+    currency preference uses the existing `appearance_preferences`
+    DataStore file, so backup rules are unchanged. Same signing key,
+    same Mode B contract.
 
 The byte-for-byte reproducibility verification for the **first**
 publication happened on F-Droid's main build farm via `fdroid publish`

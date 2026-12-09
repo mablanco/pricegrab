@@ -1,0 +1,4 @@
+Unidades de longitud y símbolo de moneda:
+• Compara por longitud: centímetros (cm) y metros (m), con el ahorro por metro.
+• Precios y ahorro muestran el símbolo de la moneda de tu región (p. ej. €, $).
+• Ajustes → Moneda: déjalo en automático o escribe tu propio símbolo (hasta 4 caracteres); vacío, no se muestra.

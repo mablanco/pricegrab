@@ -198,13 +198,13 @@ incompatible message and no winner.
 - [x] T025 [P] *(Skipped: previews do not cover per-dimension variants.)* Add a length-unit preview (e.g. issue #56 winner) in
       `main/ui/compare/CompareScreenPreviews.kt` if previews cover other
       dimensions.
-- [ ] T026 Run the full gate from `android/`: `./gradlew lint detekt
+- [x] T026 Run the full gate from `android/`: `./gradlew lint detekt
       testDebugUnitTest jacocoTestReport` plus
       `connectedDebugAndroidTest`; JaCoCo core threshold must hold.
-- [ ] T027 Manual [quickstart.md](./quickstart.md) on Marco's device
+- [x] T027 Manual [quickstart.md](./quickstart.md) on Marco's device
       (en + es, TalkBack, 200%, rotation, reset / undo, regression on
       kg / L / pcs).
-- [ ] T028 Release prep (separate PR **AM**, after `v0.1.13` is tagged):
+- [x] T028 Release prep (separate PR **AM**, after `v0.1.13` is tagged):
       versionCode 15 / **0.1.14** in `android/app/build.gradle.kts`;
       `fastlane/metadata/android/{en-US,es-ES}/changelogs/15.txt`;
       `docs/fdroid.md` history + twin metadata; `docs/project-status.md`
