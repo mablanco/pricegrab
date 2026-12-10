@@ -42,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -255,13 +256,16 @@ private fun CompareContent(
     val canRemove = state.offers.size > MIN_OFFERS
     var removedIndex by remember { mutableStateOf<Int?>(null) }
     var offerCountBeforeRemoval by remember { mutableIntStateOf(0) }
+    val keyboardController = LocalSoftwareKeyboardController.current
     // Without this, TalkBack focus falls back to the top of the screen when
     // the focused remove button disappears. Waits for the shorter list so
-    // the requester belongs to a card that is still on screen.
+    // the requester belongs to a card that is still on screen. The keyboard
+    // that focusing a text field opens would cover the Undo snackbar.
     LaunchedEffect(removedIndex, state.offers.size) {
         val index = removedIndex ?: return@LaunchedEffect
         if (state.offers.size >= offerCountBeforeRemoval) return@LaunchedEffect
         priceFocusRequesters[index.coerceAtMost(state.offers.lastIndex)].requestFocus()
+        keyboardController?.hide()
         removedIndex = null
     }
     Column(
