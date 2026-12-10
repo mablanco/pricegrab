@@ -155,12 +155,13 @@ scrolling and announced with its offer letter, and nothing is clipped.
    **When** TalkBack reads the result,
    **Then** it announces the winner's letter and the savings, as with
    three offers.
-4. **Given** TalkBack is on,
-   **When** the shopper removes an offer,
-   **Then** focus moves to a sensible place (the offer that took its
-   position, or the previous one if it was the last), not to the top of
-   the screen; when the removed offer had values, the Undo message
-   ("Offer C removed") is announced too.
+4. **Given** the keyboard is open or TalkBack is on,
+   **When** the shopper removes an offer or resets,
+   **Then** no field keeps focus, so the keyboard closes and does not
+   cover the Undo message; when the removed offer had values, the Undo
+   message ("Offer C removed") is announced. *(Device QA 2026-12-10:
+   moving focus to a price field reopened the keyboard over Undo. This
+   also replaces feature 002's "focus Price A after reset".)*
 5. **Given** font scale at 200%,
    **When** the compact or adaptive offer layout is shown,
    **Then** each remove control is a full-size touch target and does not

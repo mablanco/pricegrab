@@ -7,7 +7,9 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -16,6 +18,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mablanco.pricegrab.MainActivity
+import androidx.compose.ui.unit.dp
 import com.mablanco.pricegrab.R
 import org.junit.Rule
 import org.junit.Test
@@ -36,8 +39,8 @@ class CompareScreenAccessibilityTest {
     @Test
     fun inputFieldsExposeContentDescriptions() {
         val ctx = composeRule.activity
-        val offerAName = ctx.getString(R.string.offer_a_title)
-        val offerBName = ctx.getString(R.string.offer_b_title)
+        val offerAName = ctx.offerName(0)
+        val offerBName = ctx.offerName(1)
 
         composeRule.onNodeWithTag("offerA_price")
             .assert(hasContentDescriptionContaining(ctx.getString(R.string.cd_price_field, offerAName)))
@@ -70,11 +73,11 @@ class CompareScreenAccessibilityTest {
         composeRule.onNodeWithContentDescription(ctx.getString(R.string.unit_name_kilogram)).performClick()
         composeRule.waitForIdle()
 
-        val headline = ctx.winnerHeadline(R.string.offer_b_title)
+        val headline = ctx.winnerHeadline(1)
         val savings = ctx.getString(
             R.string.result_savings_per_kg,
             ctx.expectedMoney("1"),
-            ctx.getString(R.string.offer_a_title),
+            ctx.offerName(0),
         )
         val percent = ctx.getString(R.string.result_savings_percent, "20")
 
@@ -100,6 +103,21 @@ class CompareScreenAccessibilityTest {
             .assert(hasContentDescriptionContaining(description))
         composeRule.onNodeWithTag(TEST_TAG_RESET)
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+    }
+
+    @Test
+    fun removeControlsNameTheirOfferAndAreFullSizeTargets() {
+        composeRule.onNodeWithTag(TEST_TAG_ADD_OFFER).performClick()
+        val ctx = composeRule.activity
+
+        for (index in 0 until 3) {
+            val description = ctx.getString(R.string.cd_remove_offer, ctx.offerName(index))
+            composeRule.onNodeWithTag("${offerTestTag(index)}_remove")
+                .assert(hasContentDescriptionContaining(description))
+                .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+                .assertWidthIsAtLeast(48.dp)
+                .assertHeightIsAtLeast(48.dp)
+        }
     }
 
     @Test
@@ -176,7 +194,7 @@ class CompareScreenAccessibilityTest {
         val savings = ctx.getString(
             R.string.result_savings_per_m,
             ctx.expectedMoney("1"),
-            ctx.getString(R.string.offer_a_title),
+            ctx.offerName(0),
         )
         composeRule.onNodeWithTag("offerA_quantity")
             .assert(hasContentDescriptionContaining(ctx.getString(R.string.unit_name_metre)))

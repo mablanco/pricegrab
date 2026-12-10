@@ -30,7 +30,7 @@ class CompareScreenIdentifyWinnerTest {
         composeRule.onNodeWithTag("offerB_price").performTextInput("4.00")
         composeRule.onNodeWithTag("offerB_quantity").performTextInput("1000")
 
-        val expected = composeRule.activity.winnerHeadline(R.string.offer_b_title)
+        val expected = composeRule.activity.winnerHeadline(1)
         composeRule.onNodeWithText(expected).assertIsDisplayed()
     }
 
@@ -41,7 +41,7 @@ class CompareScreenIdentifyWinnerTest {
         composeRule.onNodeWithTag("offerB_price").performTextInput("2.00")
         composeRule.onNodeWithTag("offerB_quantity").performTextInput("100")
 
-        val expected = composeRule.activity.winnerHeadline(R.string.offer_a_title)
+        val expected = composeRule.activity.winnerHeadline(0)
         composeRule.onNodeWithText(expected).assertIsDisplayed()
     }
 }

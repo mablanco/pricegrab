@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
@@ -35,9 +36,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -73,7 +73,7 @@ fun CompareScreen(
         onAddOffer = viewModel::addOffer,
         onRemoveOffer = viewModel::removeOffer,
         onResetClick = viewModel::resetComparison,
-        onUndoClick = viewModel::undoReset,
+        onUndoClick = viewModel::undo,
         onUndoDismissed = viewModel::dismissUndo,
         onOpenSettings = onOpenSettings,
         modifier = modifier,
@@ -88,7 +88,7 @@ fun CompareScreen(
     onQuantityChange: (Int, String) -> Unit,
     onUnitChange: (Int, QuantityUnit) -> Unit,
     onAddOffer: () -> Unit,
-    onRemoveOffer: () -> Unit,
+    onRemoveOffer: (Int) -> Unit,
     onResetClick: () -> Unit,
     onUndoClick: () -> Unit,
     onUndoDismissed: () -> Unit,
@@ -96,9 +96,9 @@ fun CompareScreen(
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
-    val priceAFocusRequester = remember { FocusRequester() }
+    // Dropping focus closes the keyboard, which would cover the Undo snackbar.
+    val focusManager = LocalFocusManager.current
 
-    FocusOnFreshResetEffect(state.undoState, priceAFocusRequester)
     UndoSnackbarEffect(
         undoState = state.undoState,
         snackbarHostState = snackbarHostState,
@@ -111,7 +111,10 @@ fun CompareScreen(
         topBar = {
             CompareTopBar(
                 resetEnabled = state.isResetEnabled,
-                onResetClick = onResetClick,
+                onResetClick = {
+                    focusManager.clearFocus()
+                    onResetClick()
+                },
                 onOpenSettings = onOpenSettings,
             )
         },
@@ -123,22 +126,12 @@ fun CompareScreen(
             onQuantityChange = onQuantityChange,
             onUnitChange = onUnitChange,
             onAddOffer = onAddOffer,
-            onRemoveOffer = onRemoveOffer,
-            priceAFocusRequester = priceAFocusRequester,
+            onRemoveOffer = { index ->
+                focusManager.clearFocus()
+                onRemoveOffer(index)
+            },
             modifier = Modifier.padding(innerPadding),
         )
-    }
-}
-
-@Composable
-private fun FocusOnFreshResetEffect(
-    undoState: UndoState?,
-    focusRequester: FocusRequester,
-) {
-    LaunchedEffect(undoState?.expiresAtEpochMillis) {
-        if (undoState != null) {
-            focusRequester.requestFocus()
-        }
     }
 }
 
@@ -149,7 +142,10 @@ private fun UndoSnackbarEffect(
     onUndoClick: () -> Unit,
     onUndoDismissed: () -> Unit,
 ) {
-    val undoMessage = stringResource(R.string.comparison_cleared)
+    val undoMessage = when (val reason = undoState?.reason) {
+        is UndoReason.RemovedOffer -> stringResource(R.string.offer_removed, offerTitle(reason.index))
+        else -> stringResource(R.string.comparison_cleared)
+    }
     val undoActionLabel = stringResource(R.string.undo_action)
     LaunchedEffect(undoState) {
         if (undoState == null) {
@@ -240,11 +236,11 @@ private fun CompareContent(
     onQuantityChange: (Int, String) -> Unit,
     onUnitChange: (Int, QuantityUnit) -> Unit,
     onAddOffer: () -> Unit,
-    onRemoveOffer: () -> Unit,
-    priceAFocusRequester: FocusRequester,
+    onRemoveOffer: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val spacing = MaterialTheme.spacing
+    val canRemove = state.offers.size > MIN_OFFERS
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -259,7 +255,7 @@ private fun CompareContent(
 
         state.offers.forEachIndexed { index, slot ->
             OfferCard(
-                title = stringResource(offerTitleRes(index)),
+                title = offerTitle(index),
                 priceRaw = slot.priceRaw,
                 priceError = slot.priceError,
                 quantityRaw = slot.quantityRaw,
@@ -269,15 +265,17 @@ private fun CompareContent(
                 onQuantityChange = { onQuantityChange(index, it) },
                 onQuantityUnitChange = { onUnitChange(index, it) },
                 testTagPrefix = offerTestTag(index),
-                priceFocusRequester = if (index == 0) priceAFocusRequester else null,
+                onRemove = if (canRemove) {
+                    { onRemoveOffer(index) }
+                } else {
+                    null
+                },
             )
         }
 
-        OfferCountControls(
-            offerCount = state.offers.size,
-            onAddOffer = onAddOffer,
-            onRemoveOffer = onRemoveOffer,
-        )
+        if (state.offers.size < MAX_OFFERS) {
+            AddOfferButton(onAddOffer = onAddOffer)
+        }
 
         ResultRegion(
             outcome = state.outcome,
@@ -288,37 +286,15 @@ private fun CompareContent(
 }
 
 @Composable
-private fun OfferCountControls(
-    offerCount: Int,
-    onAddOffer: () -> Unit,
-    onRemoveOffer: () -> Unit,
-) {
+private fun AddOfferButton(onAddOffer: () -> Unit) {
     val addDescription = stringResource(R.string.cd_add_offer)
-    val removeDescription = stringResource(R.string.cd_remove_offer)
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s),
+    TextButton(
+        onClick = onAddOffer,
+        modifier = Modifier
+            .testTag(TEST_TAG_ADD_OFFER)
+            .semantics { contentDescription = addDescription },
     ) {
-        if (offerCount < MAX_OFFERS) {
-            TextButton(
-                onClick = onAddOffer,
-                modifier = Modifier
-                    .testTag(TEST_TAG_ADD_OFFER)
-                    .semantics { contentDescription = addDescription },
-            ) {
-                Text(stringResource(R.string.add_offer))
-            }
-        }
-        if (offerCount > MIN_OFFERS) {
-            TextButton(
-                onClick = onRemoveOffer,
-                modifier = Modifier
-                    .testTag(TEST_TAG_REMOVE_OFFER)
-                    .semantics { contentDescription = removeDescription },
-            ) {
-                Text(stringResource(R.string.remove_offer))
-            }
-        }
+        Text(stringResource(R.string.add_offer))
     }
 }
 
@@ -335,7 +311,7 @@ private fun OfferCard(
     onQuantityChange: (String) -> Unit,
     onQuantityUnitChange: (QuantityUnit) -> Unit,
     testTagPrefix: String,
-    priceFocusRequester: FocusRequester?,
+    onRemove: (() -> Unit)?,
 ) {
     val spacing = MaterialTheme.spacing
     val arrangement = arrangementFor(LocalDensity.current.fontScale)
@@ -357,7 +333,7 @@ private fun OfferCard(
             modifier = Modifier.padding(spacing.l),
             verticalArrangement = Arrangement.spacedBy(spacing.m),
         ) {
-            Text(text = title, style = MaterialTheme.typography.titleMedium)
+            OfferCardHeader(title = title, onRemove = onRemove, testTagPrefix = testTagPrefix)
 
             when (arrangement) {
                 OfferInputArrangement.CompactSingleRow -> CompactOfferFieldsRow(
@@ -374,7 +350,6 @@ private fun OfferCard(
                     onQuantityChange = onQuantityChange,
                     onQuantityUnitChange = onQuantityUnitChange,
                     testTagPrefix = testTagPrefix,
-                    priceFocusRequester = priceFocusRequester,
                 )
 
                 OfferInputArrangement.AdaptiveTwoRow -> AdaptiveOfferFields(
@@ -391,9 +366,36 @@ private fun OfferCard(
                     onQuantityChange = onQuantityChange,
                     onQuantityUnitChange = onQuantityUnitChange,
                     testTagPrefix = testTagPrefix,
-                    priceFocusRequester = priceFocusRequester,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun OfferCardHeader(title: String, onRemove: (() -> Unit)?, testTagPrefix: String) {
+    if (onRemove == null) {
+        Text(text = title, style = MaterialTheme.typography.titleMedium)
+        return
+    }
+    val removeDescription = stringResource(R.string.cd_remove_offer, title)
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            onClick = onRemove,
+            modifier = Modifier
+                .size(REMOVE_OFFER_TOUCH_TARGET)
+                .testTag("${testTagPrefix}_remove")
+                .semantics { contentDescription = removeDescription },
+        ) {
+            Icon(imageVector = Icons.Filled.Close, contentDescription = null)
         }
     }
 }
@@ -413,7 +415,6 @@ private fun CompactOfferFieldsRow(
     onQuantityChange: (String) -> Unit,
     onQuantityUnitChange: (QuantityUnit) -> Unit,
     testTagPrefix: String,
-    priceFocusRequester: FocusRequester?,
 ) {
     val spacing = MaterialTheme.spacing
     Row(
@@ -430,7 +431,6 @@ private fun CompactOfferFieldsRow(
             error = priceError,
             imeAction = ImeAction.Next,
             testTag = "${testTagPrefix}_price",
-            focusRequester = priceFocusRequester,
             modifier = Modifier.weight(PRICE_FIELD_WEIGHT),
         )
         LabeledNumberField(
@@ -441,7 +441,6 @@ private fun CompactOfferFieldsRow(
             error = quantityError,
             imeAction = ImeAction.Done,
             testTag = "${testTagPrefix}_quantity",
-            focusRequester = null,
             modifier = Modifier.weight(QUANTITY_FIELD_WEIGHT),
         )
         QuantityUnitSelector(
@@ -468,7 +467,6 @@ private fun AdaptiveOfferFields(
     onQuantityChange: (String) -> Unit,
     onQuantityUnitChange: (QuantityUnit) -> Unit,
     testTagPrefix: String,
-    priceFocusRequester: FocusRequester?,
 ) {
     val spacing = MaterialTheme.spacing
     LabeledNumberField(
@@ -480,7 +478,6 @@ private fun AdaptiveOfferFields(
         error = priceError,
         imeAction = ImeAction.Next,
         testTag = "${testTagPrefix}_price",
-        focusRequester = priceFocusRequester,
         modifier = Modifier.fillMaxWidth(),
     )
     Row(
@@ -496,7 +493,6 @@ private fun AdaptiveOfferFields(
             error = quantityError,
             imeAction = ImeAction.Done,
             testTag = "${testTagPrefix}_quantity",
-            focusRequester = null,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
@@ -522,14 +518,9 @@ private fun LabeledNumberField(
     error: InputError?,
     imeAction: ImeAction,
     testTag: String,
-    focusRequester: FocusRequester?,
     modifier: Modifier = Modifier,
     currencySymbol: String = "",
 ) {
-    val baseModifier = modifier
-        .testTag(testTag)
-        .semantics { this.contentDescription = contentDescription }
-
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -543,11 +534,9 @@ private fun LabeledNumberField(
             keyboardType = KeyboardType.Decimal,
             imeAction = imeAction,
         ),
-        modifier = if (focusRequester != null) {
-            baseModifier.focusRequester(focusRequester)
-        } else {
-            baseModifier
-        },
+        modifier = modifier
+            .testTag(testTag)
+            .semantics { this.contentDescription = contentDescription },
     )
 }
 
@@ -579,7 +568,6 @@ const val TEST_TAG_OFFER_A: String = "offerA"
 const val TEST_TAG_OFFER_B: String = "offerB"
 const val TEST_TAG_OFFER_C: String = "offerC"
 const val TEST_TAG_ADD_OFFER: String = "add_offer"
-const val TEST_TAG_REMOVE_OFFER: String = "remove_offer"
 
 const val TEST_TAG_RESULT: String = "result"
 const val TEST_TAG_HERO_RESULT: String = "heroResult"
@@ -592,3 +580,6 @@ const val TEST_TAG_SETTINGS_OPEN: String = "settings_open"
 const val TEST_TAG_BRANDMARK: String = "brandmark"
 
 private val BRANDMARK_SIZE = 24.dp
+
+// Material 3's IconButton is 40 dp; the constitution asks for 48 dp targets.
+private val REMOVE_OFFER_TOUCH_TARGET = 48.dp

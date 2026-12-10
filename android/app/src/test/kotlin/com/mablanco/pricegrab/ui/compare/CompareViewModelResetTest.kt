@@ -83,7 +83,7 @@ class CompareViewModelResetTest {
         viewModel.onUnitChange(1, QuantityUnit.Kilogram)
 
         viewModel.resetComparison()
-        viewModel.undoReset()
+        viewModel.undo()
 
         val state = viewModel.state.value
         assertEquals(QuantityUnit.Kilogram, state.offers[0].quantityUnit)

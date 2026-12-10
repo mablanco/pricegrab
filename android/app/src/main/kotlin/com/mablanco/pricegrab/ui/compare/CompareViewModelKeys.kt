@@ -7,6 +7,8 @@ internal object CompareViewModelKeys {
     const val OFFER_COUNT = "offerCount"
     const val UNDO_OFFER_COUNT = "undoOfferCount"
     const val UNDO_DEADLINE = "undoDeadline"
+    const val UNDO_REASON = "undoReason"
+    const val UNDO_REMOVED_INDEX = "undoRemovedIndex"
 
     fun price(i: Int): String = "price$i"
     fun quantity(i: Int): String = "quantity$i"
@@ -18,6 +20,9 @@ internal object CompareViewModelKeys {
 }
 
 internal const val UNDO_LIFETIME_MS = 10_000L
+
+private const val UNDO_REASON_RESET = "reset"
+private const val UNDO_REASON_REMOVE = "remove"
 
 private val BLOCKED_INPUT_CHARS: Set<Char> = setOf('-', '+', 'e', 'E')
 
@@ -80,6 +85,8 @@ internal fun persistOffersToSavedState(
 internal fun clearUndoFromSavedState(savedStateHandle: SavedStateHandle) {
     savedStateHandle.remove<Int>(CompareViewModelKeys.UNDO_OFFER_COUNT)
     savedStateHandle.remove<Long>(CompareViewModelKeys.UNDO_DEADLINE)
+    savedStateHandle.remove<String>(CompareViewModelKeys.UNDO_REASON)
+    savedStateHandle.remove<Int>(CompareViewModelKeys.UNDO_REMOVED_INDEX)
     for (i in 0 until MAX_OFFERS) {
         savedStateHandle.remove<String>(CompareViewModelKeys.undoPrice(i))
         savedStateHandle.remove<String>(CompareViewModelKeys.undoQuantity(i))
@@ -87,13 +94,20 @@ internal fun clearUndoFromSavedState(savedStateHandle: SavedStateHandle) {
     }
 }
 
-internal fun persistUndoToSavedState(
-    savedStateHandle: SavedStateHandle,
-    snapshot: PreResetSnapshot,
-    deadline: Long,
-) {
+internal fun persistUndoToSavedState(savedStateHandle: SavedStateHandle, undo: UndoState) {
+    val snapshot = undo.snapshot
     savedStateHandle[CompareViewModelKeys.UNDO_OFFER_COUNT] = snapshot.slots.size
-    savedStateHandle[CompareViewModelKeys.UNDO_DEADLINE] = deadline
+    savedStateHandle[CompareViewModelKeys.UNDO_DEADLINE] = undo.expiresAtEpochMillis
+    when (val reason = undo.reason) {
+        UndoReason.Reset -> {
+            savedStateHandle[CompareViewModelKeys.UNDO_REASON] = UNDO_REASON_RESET
+            savedStateHandle.remove<Int>(CompareViewModelKeys.UNDO_REMOVED_INDEX)
+        }
+        is UndoReason.RemovedOffer -> {
+            savedStateHandle[CompareViewModelKeys.UNDO_REASON] = UNDO_REASON_REMOVE
+            savedStateHandle[CompareViewModelKeys.UNDO_REMOVED_INDEX] = reason.index
+        }
+    }
     snapshot.slots.forEachIndexed { i, slot ->
         savedStateHandle[CompareViewModelKeys.undoPrice(i)] = slot.priceRaw
         savedStateHandle[CompareViewModelKeys.undoQuantity(i)] = slot.quantityRaw
@@ -112,8 +126,20 @@ internal fun restoreUndoStateFromSavedState(savedStateHandle: SavedStateHandle):
     // A deadline further out than one undo lifetime was not written by us.
     if (deadline <= now || deadline > now + UNDO_LIFETIME_MS) return null
     val snapshot = readUndoSnapshotFromSavedState(savedStateHandle) ?: return null
-    return UndoState(snapshot, deadline)
+    return readUndoReason(savedStateHandle, snapshot.slots.size)
+        ?.let { reason -> UndoState(snapshot, deadline, reason) }
 }
+
+// Saved state written before feature 011 has no reason: it was a reset.
+private fun readUndoReason(savedStateHandle: SavedStateHandle, snapshotSize: Int): UndoReason? =
+    when (savedStateHandle.get<Any?>(CompareViewModelKeys.UNDO_REASON)) {
+        null, UNDO_REASON_RESET -> UndoReason.Reset
+        UNDO_REASON_REMOVE ->
+            readInt(savedStateHandle, CompareViewModelKeys.UNDO_REMOVED_INDEX)
+                ?.takeIf { it in 0 until snapshotSize }
+                ?.let(UndoReason::RemovedOffer)
+        else -> null
+    }
 
 internal fun readUndoSnapshotFromSavedState(savedStateHandle: SavedStateHandle): PreResetSnapshot? {
     val count = readInt(savedStateHandle, CompareViewModelKeys.UNDO_OFFER_COUNT) ?: return null

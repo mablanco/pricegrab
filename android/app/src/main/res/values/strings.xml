@@ -3,9 +3,7 @@
     <string name="app_name">PriceGrab</string>
 
     <string name="compare_heading">Compare offers</string>
-    <string name="offer_a_title">Offer A</string>
-    <string name="offer_b_title">Offer B</string>
-    <string name="offer_c_title">Offer C</string>
+    <string name="offer_title">Offer %1$s</string>
     <string name="price_label">Price</string>
     <string name="field_label_with_currency">%1$s (%2$s)</string>
     <string name="quantity_label">Quantity</string>
@@ -14,9 +12,8 @@
     <string name="cd_quantity_field">Quantity for %1$s</string>
     <string name="cd_quantity_unit">Quantity unit for %1$s</string>
     <string name="cd_add_offer">Add another offer</string>
-    <string name="cd_remove_offer">Remove last offer</string>
+    <string name="cd_remove_offer">Remove %1$s</string>
     <string name="add_offer">Add offer</string>
-    <string name="remove_offer">Remove offer</string>
 
     <string name="error_not_a_number">Enter a valid number</string>
     <string name="error_negative_price">Price must be zero or higher</string>
@@ -53,6 +50,7 @@
     <string name="reset_action">Reset</string>
     <string name="reset_action_description">Clear all fields and start a new comparison</string>
     <string name="comparison_cleared">Comparison cleared</string>
+    <string name="offer_removed">%1$s removed</string>
     <string name="undo_action">Undo</string>
     <string name="reset_announcement">Comparison reset</string>
 

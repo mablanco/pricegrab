@@ -5,12 +5,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
 /**
- * US2 — JVM unit tests for [CompareViewModel.undoReset]
+ * US2 — JVM unit tests for [CompareViewModel.undo]
  * and [CompareViewModel.dismissUndo], plus the SavedStateHandle round
  * trip that survives process death.
  */
@@ -26,7 +25,7 @@ class CompareViewModelUndoTest {
         assertEquals("", viewModel.state.value.offers[0].priceRaw)
         assertNotNull(viewModel.state.value.undoState)
 
-        viewModel.undoReset()
+        viewModel.undo()
 
         val state = viewModel.state.value
         assertEquals("2.50", state.offers[0].priceRaw)
@@ -57,7 +56,7 @@ class CompareViewModelUndoTest {
         viewModel.onPriceChange(0, "1.00")
         assertNull(viewModel.state.value.undoState)
 
-        viewModel.undoReset()
+        viewModel.undo()
 
         assertEquals("1.00", viewModel.state.value.offers[0].priceRaw)
     }
@@ -81,7 +80,7 @@ class CompareViewModelUndoTest {
         assertEquals("4.00", undo.snapshot.slots[1].priceRaw)
         assertEquals("1000", undo.snapshot.slots[1].quantityRaw)
         assertEquals("", restored.state.value.offers[0].priceRaw)
-        restored.undoReset()
+        restored.undo()
         assertEquals("2.50", restored.state.value.offers[0].priceRaw)
     }
 
@@ -122,32 +121,13 @@ class CompareViewModelUndoTest {
         viewModel.resetComparison()
         assertEquals(2, viewModel.state.value.offers.size)
 
-        viewModel.undoReset()
+        viewModel.undo()
 
         val state = viewModel.state.value
         assertEquals(3, state.offers.size)
         assertEquals("3.00", state.offers[2].priceRaw)
         assertEquals("750", state.offers[2].quantityRaw)
         assertNotNull(state.outcome)
-    }
-
-    @Test
-    fun addAndRemoveOfferRespectBounds() {
-        val viewModel = CompareViewModel(SavedStateHandle())
-        assertEquals(2, viewModel.state.value.offers.size)
-
-        viewModel.removeOffer()
-        assertEquals(2, viewModel.state.value.offers.size)
-
-        viewModel.addOffer()
-        assertEquals(3, viewModel.state.value.offers.size)
-
-        viewModel.addOffer()
-        assertEquals(3, viewModel.state.value.offers.size)
-
-        viewModel.removeOffer()
-        assertEquals(2, viewModel.state.value.offers.size)
-        assertTrue(viewModel.state.value.offers.none { it.priceRaw.isNotEmpty() })
     }
 
     private fun CompareViewModel.withFullExample(): CompareViewModel = apply {

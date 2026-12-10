@@ -29,9 +29,12 @@ internal fun AndroidComposeTestRule<*, MainActivity>.selectUnit(
     waitForIdle()
 }
 
-/** Localized winner headline for the given offer title resource. */
-internal fun Context.winnerHeadline(@StringRes offerTitleRes: Int): String =
-    getString(R.string.result_winner, getString(offerTitleRes))
+/** Localized offer name for the slot at [index] ("Offer A"). */
+internal fun Context.offerName(index: Int): String = getString(R.string.offer_title, offerLetter(index))
+
+/** Localized winner headline for the offer at [index]. */
+internal fun Context.winnerHeadline(index: Int): String =
+    getString(R.string.result_winner, offerName(index))
 
 /**
  * [amount] as the real app shows it: wrapped with the currency symbol the

@@ -89,4 +89,73 @@ class CompareViewModelSavedStateHardeningTest {
 
         assertNull(CompareViewModel(handle).state.value.undoState)
     }
+
+    @Test
+    fun sixOffersRoundTripAndLargerCountsClamp() {
+        val handle = SavedStateHandle(
+            buildMap {
+                put(CompareViewModelKeys.OFFER_COUNT, 9)
+                for (i in 0 until 9) {
+                    put(CompareViewModelKeys.price(i), "$i")
+                    put(CompareViewModelKeys.quantity(i), "1")
+                }
+            },
+        )
+
+        val offers = CompareViewModel(handle).state.value.offers
+
+        assertEquals(MAX_OFFERS, offers.size)
+        assertEquals("5", offers.last().priceRaw)
+    }
+
+    @Test
+    fun undoWithoutReasonRestoresAsReset() {
+        val undo = requireNotNull(CompareViewModel(SavedStateHandle(seededUndo())).state.value.undoState)
+
+        assertEquals(UndoReason.Reset, undo.reason)
+    }
+
+    @Test
+    fun removalUndoRestoresItsIndex() {
+        val handle = SavedStateHandle(
+            seededUndo() + mapOf(
+                CompareViewModelKeys.UNDO_REASON to "remove",
+                CompareViewModelKeys.UNDO_REMOVED_INDEX to 1,
+            ),
+        )
+
+        val undo = requireNotNull(CompareViewModel(handle).state.value.undoState)
+
+        assertEquals(UndoReason.RemovedOffer(1), undo.reason)
+    }
+
+    @Test
+    fun badUndoReasonOrIndexIsRejected() {
+        val seeds = listOf(
+            mapOf(CompareViewModelKeys.UNDO_REASON to "wipe"),
+            mapOf(CompareViewModelKeys.UNDO_REASON to 1),
+            mapOf(CompareViewModelKeys.UNDO_REASON to "remove"),
+            mapOf(
+                CompareViewModelKeys.UNDO_REASON to "remove",
+                CompareViewModelKeys.UNDO_REMOVED_INDEX to 2,
+            ),
+            mapOf(
+                CompareViewModelKeys.UNDO_REASON to "remove",
+                CompareViewModelKeys.UNDO_REMOVED_INDEX to "0",
+            ),
+        )
+
+        seeds.forEach { extra ->
+            assertNull(extra.toString(), CompareViewModel(SavedStateHandle(seededUndo() + extra)).state.value.undoState)
+        }
+    }
+
+    private fun seededUndo(): Map<String, Any> = mapOf(
+        CompareViewModelKeys.UNDO_OFFER_COUNT to 2,
+        CompareViewModelKeys.UNDO_DEADLINE to System.currentTimeMillis() + 5_000L,
+        CompareViewModelKeys.undoPrice(0) to "1",
+        CompareViewModelKeys.undoQuantity(0) to "1",
+        CompareViewModelKeys.undoPrice(1) to "2",
+        CompareViewModelKeys.undoQuantity(1) to "2",
+    )
 }

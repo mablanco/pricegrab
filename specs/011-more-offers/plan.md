@@ -29,9 +29,9 @@ Technical approach:
   description "Remove Offer C". The bottom row keeps only "Add offer".
 - **Snackbar**: message depends on the reason: "Comparison cleared"
   (reset, unchanged) or "Offer C removed".
-- **Focus**: reset keeps focusing Offer A's price. Removal focuses the
-  price field of the offer now at that position, or the new last offer;
-  handled in the stateless screen with one `FocusRequester` per slot.
+- **Focus**: reset and removal clear focus, so the keyboard closes and
+  does not cover the Undo snackbar (changed after device QA; see
+  research §6).
 
 Ship via planning (**AN**) → implementation (**AO**) → release prep
 (**AP**, 0.1.15).
@@ -69,8 +69,8 @@ restores as before). Both are validated on read like the existing keys
     winner among six, remove a middle offer renames the rest, no remove
     control at two offers.
   - New `CompareScreenRemoveOfferTest`: remove filled → snackbar "Offer C
-    removed" + Undo restores; remove empty → no snackbar; focus lands on
-    the next offer's price field.
+    removed" + Undo restores; remove empty → no snackbar; focus is cleared
+    after removal.
   - `CompareScreenAccessibilityTest`: remove controls' content
     descriptions; 48 dp targets.
   - `CompareScreenLargeFontTest`: six offers at 200 %, everything
@@ -107,7 +107,7 @@ header, snackbar, focus) and ~300–400 LOC tests. No version bump in AO.
 | Principle / section | Gate | Plan evidence | Status |
 |---------------------|------|---------------|--------|
 | I. Modern Mobile UX | M3, single-purpose flow, sensible defaults | Still starts with two offers; cap at six keeps a quick comparison; standard M3 icon button and snackbar. | ✅ |
-| II. Accessibility (NON-NEGOTIABLE) | TalkBack, 200% font, 48 dp targets | Per-offer remove labelled with the offer name; 48 dp `IconButton`; focus moved after removal; 200 % test with six offers. | ✅ |
+| II. Accessibility (NON-NEGOTIABLE) | TalkBack, 200% font, 48 dp targets | Per-offer remove labelled with the offer name; 48 dp `IconButton`; focus cleared after removal / reset so the keyboard never covers Undo; 200 % test with six offers. | ✅ |
 | III. Internationalization (ES/EN) | Strings in resources | `offer_title`, `cd_remove_offer`, `offer_removed` in `values` + `values-es` (+ `values-it-rIT` if present). | ✅ |
 | IV. Offline-First Performance | No network, ≤ 2 s cold start | No I/O added; six cards in a scrolling column. | ✅ |
 | V. Test-First Quality (NON-NEGOTIABLE) | Red → Green → Refactor; CI gates | JVM + instrumented tests first per tasks.md. | ✅ |

@@ -9,10 +9,12 @@
 
 ## `UndoReason` (new sealed interface)
 
-| Variant | Meaning | Snackbar | Focus on create |
-|---------|---------|----------|-----------------|
-| `Reset` | Reset cleared the form | `comparison_cleared` | Offer A price |
-| `RemovedOffer(index: Int)` | Offer at `index` (pre-removal position) was removed | `offer_removed` with that offer's name | Price of offer now at `min(index, size - 1)` |
+| Variant | Meaning | Snackbar |
+|---------|---------|----------|
+| `Reset` | Reset cleared the form | `comparison_cleared` |
+| `RemovedOffer(index: Int)` | Offer at `index` (pre-removal position) was removed | `offer_removed` with that offer's name |
+
+The screen clears focus on reset and on any removal (research §6).
 
 ## `UndoState` (modified)
 

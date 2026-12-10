@@ -38,8 +38,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Accessibility and large font (US4 / SC-004)
 
-1. TalkBack: ✕ reads "Remove Offer C"; after removing, focus lands on the
-   next offer's price field.
+1. TalkBack: ✕ reads "Remove Offer C". With the keyboard open, removing an
+   offer or resetting closes it and the Undo message stays visible.
 2. Font scale 200 %: six offers, scroll to every field, ✕ and the result;
    nothing overlaps.
 3. Spanish: "Oferta A" … "Oferta F", "Quitar Oferta C", "Oferta C

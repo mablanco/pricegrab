@@ -36,7 +36,7 @@ class CompareScreenSavingsTest {
         val expectedAbsolute = ctx.getString(
             R.string.result_savings_per_kg,
             ctx.expectedMoney("1"),
-            ctx.getString(R.string.offer_a_title),
+            ctx.offerName(0),
         )
         val expectedPercent = ctx.getString(R.string.result_savings_percent, "20")
 
@@ -58,7 +58,7 @@ class CompareScreenSavingsTest {
         val expectedAbsolute = ctx.getString(
             R.string.result_savings_per_kg,
             ctx.expectedMoney("50"),
-            ctx.getString(R.string.offer_b_title),
+            ctx.offerName(1),
         )
         val expectedPercent = ctx.getString(R.string.result_savings_percent, "100")
 
@@ -83,7 +83,7 @@ class CompareScreenSavingsTest {
         val expectedAbsolute = ctx.getString(
             R.string.result_savings_per_kg,
             ctx.expectedMoney("1"),
-            ctx.getString(R.string.offer_a_title),
+            ctx.offerName(0),
         )
         val expectedPercent = ctx.getString(R.string.result_savings_percent, "20")
 
