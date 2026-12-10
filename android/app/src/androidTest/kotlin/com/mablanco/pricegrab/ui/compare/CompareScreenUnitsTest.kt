@@ -39,11 +39,11 @@ class CompareScreenUnitsTest {
         composeRule.selectUnit("${TEST_TAG_OFFER_B}_unit", R.string.unit_name_kilogram)
 
         val ctx = composeRule.activity
-        val winner = ctx.winnerHeadline(R.string.offer_b_title)
+        val winner = ctx.winnerHeadline(1)
         val savings = ctx.getString(
             R.string.result_savings_per_kg,
             ctx.expectedMoney("1"),
-            ctx.getString(R.string.offer_a_title),
+            ctx.offerName(0),
         )
 
         composeRule.onNodeWithText(winner).assertIsDisplayed()
@@ -63,7 +63,7 @@ class CompareScreenUnitsTest {
         val savings = ctx.getString(
             R.string.result_savings_per_L,
             ctx.expectedMoney("0.4"),
-            ctx.getString(R.string.offer_a_title),
+            ctx.offerName(0),
         )
         composeRule.onNodeWithText(savings).assertIsDisplayed()
     }
@@ -81,7 +81,7 @@ class CompareScreenUnitsTest {
         val savings = ctx.getString(
             R.string.result_savings_per_piece,
             ctx.expectedMoney("0.083333"),
-            ctx.getString(R.string.offer_a_title),
+            ctx.offerName(0),
         )
         composeRule.onNodeWithText(savings).assertIsDisplayed()
     }
@@ -93,7 +93,7 @@ class CompareScreenUnitsTest {
         composeRule.onNodeWithTag("offerB_price").performTextInput("4.00")
         composeRule.onNodeWithTag("offerB_quantity").performTextInput("1")
 
-        val winner = composeRule.activity.winnerHeadline(R.string.offer_b_title)
+        val winner = composeRule.activity.winnerHeadline(1)
         composeRule.onNodeWithText(winner).assertDoesNotExist()
 
         composeRule.selectUnit("${TEST_TAG_OFFER_B}_unit", R.string.unit_name_kilogram)
@@ -114,11 +114,11 @@ class CompareScreenUnitsTest {
         val savings = ctx.getString(
             R.string.result_savings_per_m,
             ctx.expectedMoney("1"),
-            ctx.getString(R.string.offer_a_title),
+            ctx.offerName(0),
         )
         val percent = ctx.getString(R.string.result_savings_percent, "10.2")
 
-        composeRule.onNodeWithText(ctx.winnerHeadline(R.string.offer_b_title)).assertIsDisplayed()
+        composeRule.onNodeWithText(ctx.winnerHeadline(1)).assertIsDisplayed()
         composeRule.onNodeWithText(savings).assertIsDisplayed()
         composeRule.onNodeWithText(percent).assertIsDisplayed()
     }

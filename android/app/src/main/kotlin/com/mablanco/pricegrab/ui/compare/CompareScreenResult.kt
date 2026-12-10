@@ -112,7 +112,7 @@ private fun absoluteSavingsLine(
     return formatSavingsLine(
         perUnitDelta = MoneyFormatter.wrap(savings.perUnitDelta, currency),
         dimension = dimension,
-        versusOfferTitle = stringResource(offerTitleRes(outcome.secondSlotIndex)),
+        versusOfferTitle = offerTitle(outcome.secondSlotIndex),
     )
 }
 
@@ -179,7 +179,7 @@ private fun outcomeHeadline(outcome: ComparisonOutcome): String = when (outcome)
     ComparisonOutcome.Tie -> stringResource(R.string.result_tied)
     is ComparisonOutcome.Winner -> stringResource(
         R.string.result_winner,
-        stringResource(offerTitleRes(outcome.slotIndex)),
+        offerTitle(outcome.slotIndex),
     )
 }
 
@@ -267,20 +267,15 @@ private fun HeroResultIcon(outcome: ComparisonOutcome) {
     }
 }
 
-@StringRes
-internal fun offerTitleRes(index: Int): Int = when (index) {
-    0 -> R.string.offer_a_title
-    1 -> R.string.offer_b_title
-    2 -> R.string.offer_c_title
-    else -> error("Offer index out of range: $index")
+internal fun offerLetter(index: Int): String {
+    require(index in 0 until MAX_OFFERS) { "Offer index out of range: $index" }
+    return ('A' + index).toString()
 }
 
-internal fun offerTestTag(index: Int): String = when (index) {
-    0 -> TEST_TAG_OFFER_A
-    1 -> TEST_TAG_OFFER_B
-    2 -> TEST_TAG_OFFER_C
-    else -> error("Offer index out of range: $index")
-}
+@Composable
+internal fun offerTitle(index: Int): String = stringResource(R.string.offer_title, offerLetter(index))
+
+internal fun offerTestTag(index: Int): String = "offer${offerLetter(index)}"
 
 internal fun resultDimension(state: CompareUiState): Dimension? =
     when (val outcome = state.outcome) {

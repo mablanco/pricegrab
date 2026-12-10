@@ -142,7 +142,7 @@ class CompareViewModelUnitsTest {
         assertEquals(QuantityUnit.Gram, viewModel.state.value.offers[0].quantityUnit)
         assertEquals(QuantityUnit.Gram, viewModel.state.value.offers[1].quantityUnit)
 
-        viewModel.undoReset()
+        viewModel.undo()
         assertEquals(QuantityUnit.Metre, viewModel.state.value.offers[0].quantityUnit)
         assertEquals(QuantityUnit.Centimetre, viewModel.state.value.offers[1].quantityUnit)
     }

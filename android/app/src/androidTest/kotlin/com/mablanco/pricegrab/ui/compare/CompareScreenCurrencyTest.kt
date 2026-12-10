@@ -55,7 +55,7 @@ class CompareScreenCurrencyTest {
 
         val priceCd = context.getString(
             R.string.cd_price_field,
-            context.getString(R.string.offer_a_title),
+            context.offerName(0),
         )
         composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_price")
             .assert(hasContentDescriptionContaining("$priceCd, €"))
@@ -68,7 +68,7 @@ class CompareScreenCurrencyTest {
         val savings = context.getString(
             R.string.result_savings_per_kg,
             MoneyFormatter.wrap("1", MoneyFormatter.affixes("€", locale)),
-            context.getString(R.string.offer_a_title),
+            context.offerName(0),
         )
         val percent = context.getString(R.string.result_savings_percent, "20")
         composeRule.onNodeWithText(savings).performScrollTo().assertIsDisplayed()
@@ -82,7 +82,7 @@ class CompareScreenCurrencyTest {
         val savings = context.getString(
             R.string.result_savings_per_kg,
             "1",
-            context.getString(R.string.offer_a_title),
+            context.offerName(0),
         )
         composeRule.onNodeWithText(savings).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_price_label", useUnmergedTree = true)

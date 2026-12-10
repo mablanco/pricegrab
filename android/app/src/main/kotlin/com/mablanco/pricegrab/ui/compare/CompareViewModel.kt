@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
 
 /**
- * Owns the state for the Compare screen. Keeps 2..3 offer slots in the
+ * Owns the state for the Compare screen. Keeps 2..6 offer slots in the
  * [SavedStateHandle] so process death and configuration changes do not wipe
  * them out.
  */
@@ -50,16 +50,34 @@ class CompareViewModel(
         update { it.copy(offers = it.offers + OfferSlotState()) }
     }
 
-    fun removeOffer() {
+    fun removeOffer(index: Int) {
         val current = _state.value
-        if (current.offers.size <= MIN_OFFERS) return
-        update { it.copy(offers = it.offers.dropLast(1)) }
+        if (current.offers.size <= MIN_OFFERS || index !in current.offers.indices) return
+
+        val removed = current.offers[index]
+        val remaining = current.offers.filterIndexed { i, _ -> i != index }
+        if (removed.priceRaw.isBlank() && removed.quantityRaw.isBlank()) {
+            update { it.copy(offers = remaining) }
+        } else {
+            replaceWithUndo(current, remaining, UndoReason.RemovedOffer(index))
+        }
     }
 
     fun resetComparison() {
         val current = _state.value
         if (!current.isResetEnabled) return
+        replaceWithUndo(
+            current = current,
+            offers = listOf(OfferSlotState(), OfferSlotState()),
+            reason = UndoReason.Reset,
+        )
+    }
 
+    private fun replaceWithUndo(
+        current: CompareUiState,
+        offers: List<OfferSlotState>,
+        reason: UndoReason,
+    ) {
         val snapshot = PreResetSnapshot(
             slots = current.offers.map { slot ->
                 OfferSlotSnapshot(
@@ -69,22 +87,15 @@ class CompareViewModel(
                 )
             },
         )
-        val deadline = System.currentTimeMillis() + UNDO_LIFETIME_MS
+        val undo = UndoState(snapshot, System.currentTimeMillis() + UNDO_LIFETIME_MS, reason)
 
-        persistOffersToSavedState(
-            savedStateHandle,
-            listOf(OfferSlotState(), OfferSlotState()),
-        )
-        persistUndoToSavedState(savedStateHandle, snapshot, deadline)
+        persistOffersToSavedState(savedStateHandle, offers)
+        persistUndoToSavedState(savedStateHandle, undo)
 
-        val cleared = CompareUiState(
-            offers = listOf(OfferSlotState(), OfferSlotState()),
-            undoState = UndoState(snapshot, deadline),
-        )
-        _state.value = recomputeOutcome(cleared)
+        _state.value = recomputeOutcome(CompareUiState(offers = offers, undoState = undo))
     }
 
-    fun undoReset() {
+    fun undo() {
         val undo = _state.value.undoState ?: return
         val snap = undo.snapshot
         val restoredOffers = snap.slots.map { slot ->

@@ -163,6 +163,44 @@ class CompareScreenLargeFontTest {
         assertAdaptiveTwoRow(TEST_TAG_OFFER_B)
     }
 
+    @Test
+    fun sixOffersStayReachableAtTwoHundredPercentFontScale() {
+        composeRule.setContent {
+            val largeFontDensity = Density(
+                density = LocalDensity.current.density,
+                fontScale = LARGE_FONT_SCALE,
+            )
+            CompositionLocalProvider(LocalDensity provides largeFontDensity) {
+                PriceGrabTheme {
+                    CompareScreen(
+                        state = CompareUiState(offers = List(MAX_OFFERS) { OfferSlotState() }),
+                        onPriceChange = { _, _ -> },
+                        onQuantityChange = { _, _ -> },
+                        onUnitChange = { _, _ -> },
+                        onAddOffer = {},
+                        onRemoveOffer = {},
+                        onResetClick = {},
+                        onUndoClick = {},
+                        onUndoDismissed = {},
+                    )
+                }
+            }
+        }
+
+        for (index in 0 until MAX_OFFERS) {
+            val prefix = offerTestTag(index)
+            assertTagVisible("${prefix}_remove")
+            assertTagVisible("${prefix}_price")
+            assertTagVisible("${prefix}_quantity")
+            assertTagVisible("${prefix}_unit")
+            assertAdaptiveTwoRow(prefix)
+            val remove = composeRule.onNodeWithTag("${prefix}_remove").fetchSemanticsNode().boundsInRoot
+            val price = composeRule.onNodeWithTag("${prefix}_price").fetchSemanticsNode().boundsInRoot
+            assertTrue("remove control should sit above the price field", remove.bottom <= price.top)
+        }
+        assertTagVisible(TEST_TAG_RESULT)
+    }
+
     private fun assertTagVisible(testTag: String) {
         composeRule.onNodeWithTag(testTag).performScrollTo().assertIsDisplayed()
     }

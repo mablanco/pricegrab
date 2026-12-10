@@ -4,7 +4,7 @@ import com.mablanco.pricegrab.core.model.ComparisonOutcome
 import com.mablanco.pricegrab.core.model.QuantityUnit
 
 const val MIN_OFFERS: Int = 2
-const val MAX_OFFERS: Int = 3
+const val MAX_OFFERS: Int = 6
 
 /**
  * One offer slot on the Compare screen (raw strings + unit + field errors).
@@ -31,8 +31,9 @@ data class OfferSlotState(
  *
  * [undoState] is non-null only while a transient Material 3 Snackbar
  * with an Undo affordance is on screen, immediately after a non-empty
- * Reset. Cleared on undo, on Snackbar timeout, on the user typing into
- * any field, or on the host activity reaching `ON_STOP`.
+ * Reset or the removal of an offer that had values. Cleared on undo, on
+ * Snackbar timeout, on the user typing into any field, or on the host
+ * activity reaching `ON_STOP`.
  */
 data class CompareUiState(
     val offers: List<OfferSlotState> = listOf(OfferSlotState(), OfferSlotState()),
@@ -54,10 +55,11 @@ val CompareUiState.isResetEnabled: Boolean
         }
 
 /**
- * Slot values as they were *immediately before* a Reset, kept for as long
- * as the Undo affordance is offered. Holds raw strings only; the cached
- * comparison outcome is intentionally absent because the ViewModel rebuilds
- * it deterministically from the snapshot on `undoReset()`.
+ * Slot values as they were *immediately before* a Reset or an offer
+ * removal, kept for as long as the Undo affordance is offered. Holds raw
+ * strings only; the cached comparison outcome is intentionally absent
+ * because the ViewModel rebuilds it deterministically from the snapshot on
+ * `undo()`.
  */
 data class OfferSlotSnapshot(
     val priceRaw: String,
@@ -69,6 +71,14 @@ data class PreResetSnapshot(
     val slots: List<OfferSlotSnapshot>,
 )
 
+/** What the pending Undo would revert. */
+sealed interface UndoReason {
+    data object Reset : UndoReason
+
+    /** [index] is the removed offer's position before the removal. */
+    data class RemovedOffer(val index: Int) : UndoReason
+}
+
 /**
  * Undo affordance: the snapshot to restore plus the wall-clock
  * deadline at which the Snackbar should auto-dismiss.
@@ -76,6 +86,7 @@ data class PreResetSnapshot(
 data class UndoState(
     val snapshot: PreResetSnapshot,
     val expiresAtEpochMillis: Long,
+    val reason: UndoReason = UndoReason.Reset,
 )
 
 /**
