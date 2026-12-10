@@ -1,0 +1,5 @@
+Hasta seis ofertas e italiano:
+• Compara hasta seis ofertas (A–F) en lugar de tres.
+• Cada oferta tiene su propia ✕ para quitarla; las demás se renombran en orden y Deshacer la recupera.
+• Al quitar una oferta o reiniciar se cierra el teclado, así se ve Deshacer.
+• Traducción al italiano, gracias a marco-acorte.

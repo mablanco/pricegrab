@@ -1,7 +1,7 @@
 # PriceGrab
 
-> Compara hasta tres ofertas con distintas cantidades y unidades, y descubre al instante cuál sale más barata por kg, L, m o unidad.
-> Compare up to three offers with different quantities and units, and instantly see which is cheaper per kg, L, m, or piece.
+> Compara hasta seis ofertas con distintas cantidades y unidades, y descubre al instante cuál sale más barata por kg, L, m o unidad.
+> Compare up to six offers with different quantities and units, and instantly see which is cheaper per kg, L, m, or piece.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Platform: Android](https://img.shields.io/badge/platform-Android-3DDC84.svg)](https://developer.android.com/)
@@ -14,7 +14,7 @@
 
 ### ¿Qué es?
 
-**PriceGrab** es una aplicación Android que resuelve una pregunta muy concreta del supermercado: *"¿cuál de estas ofertas me sale más barata por unidad?"*. Introduces precio, cantidad y unidad de hasta tres ofertas, y la app te dice cuál es la mejor comparando el precio por kg, por L, por m o por pieza, con el ahorro frente a la segunda más barata.
+**PriceGrab** es una aplicación Android que resuelve una pregunta muy concreta del supermercado: *"¿cuál de estas ofertas me sale más barata por unidad?"*. Introduces precio, cantidad y unidad de hasta seis ofertas, y la app te dice cuál es la mejor comparando el precio por kg, por L, por m o por pieza, con el ahorro frente a la segunda más barata.
 
 ### Antecedentes
 
@@ -30,13 +30,13 @@ Hace años desarrollé una versión preliminar de esta aplicación. Este proyect
 
 ### Estado del proyecto
 
-**[`v0.1.14`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.14) publicada** en [GitHub Releases](https://github.com/mablanco/pricegrab/releases/latest). En F-Droid el catálogo puede ir un poco por detrás (Mode B / builds reproducibles); el APK firmado de GitHub es la referencia.
+**[`v0.1.15`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.15) publicada** en [GitHub Releases](https://github.com/mablanco/pricegrab/releases/latest). En F-Droid el catálogo puede ir un poco por detrás (Mode B / builds reproducibles); el APK firmado de GitHub es la referencia.
 
-Incluye: hasta **tres ofertas** (`+` / `−`), unidades **g / kg / ml / L / cm / m / uds**, ahorro absoluto y en porcentaje, **símbolo de moneda** (automático según la región o personalizado), Reset con Undo, tema claro / oscuro / sistema con Material You opcional, TalkBack, y ES/EN.
+Incluye: hasta **seis ofertas** (`+` y una `✕` en cada oferta), unidades **g / kg / ml / L / cm / m / uds**, ahorro absoluto y en porcentaje, **símbolo de moneda** (automático según la región o personalizado), Reset con Undo, tema claro / oscuro / sistema con Material You opcional, TalkBack, y ES/EN/IT.
 
 - Estado y backlog: [`docs/project-status.md`](./docs/project-status.md).
 - Cómo se firma y se libera el APK: [`docs/release.md`](./docs/release.md).
-- Specs por feature: [`specs/`](./specs/) (001–010).
+- Specs por feature: [`specs/`](./specs/) (001–011).
 - Principios del producto: [`.specify/memory/constitution.md`](./.specify/memory/constitution.md) (versión 1.0.1).
 - F-Droid (Mode B): [`docs/fdroid.md`](./docs/fdroid.md).
 
@@ -71,7 +71,7 @@ El proyecto sigue un flujo **Spec-Driven Development**: cada mejora nueva pasa p
 
 ### What is it?
 
-**PriceGrab** is an Android app that answers one very specific supermarket question: *"which of these offers is cheaper per unit?"*. You enter price, quantity, and unit for up to three offers, and the app picks the best deal by comparing price per kg, per L, per m, or per piece, with savings versus the second-cheapest.
+**PriceGrab** is an Android app that answers one very specific supermarket question: *"which of these offers is cheaper per unit?"*. You enter price, quantity, and unit for up to six offers, and the app picks the best deal by comparing price per kg, per L, per m, or per piece, with savings versus the second-cheapest.
 
 ### Background
 
@@ -87,13 +87,13 @@ Years ago I built a preliminary version of this application. This project is the
 
 ### Project status
 
-**[`v0.1.14`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.14) is out** on [GitHub Releases](https://github.com/mablanco/pricegrab/releases/latest). The F-Droid catalog may lag slightly (Mode B / reproducible builds); the signed GitHub APK is the source of truth.
+**[`v0.1.15`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.15) is out** on [GitHub Releases](https://github.com/mablanco/pricegrab/releases/latest). The F-Droid catalog may lag slightly (Mode B / reproducible builds); the signed GitHub APK is the source of truth.
 
-Includes: up to **three offers** (`+` / `−`), units **g / kg / ml / L / cm / m / pcs**, absolute and percent savings, **currency symbol** (automatic from your region or custom), Reset with Undo, light / dark / system theme with optional Material You, TalkBack, and ES/EN.
+Includes: up to **six offers** (`+`, and an `✕` on each offer), units **g / kg / ml / L / cm / m / pcs**, absolute and percent savings, **currency symbol** (automatic from your region or custom), Reset with Undo, light / dark / system theme with optional Material You, TalkBack, and ES/EN/IT.
 
 - Status and backlog: [`docs/project-status.md`](./docs/project-status.md).
 - How the APK is signed and released: [`docs/release.md`](./docs/release.md).
-- Per-feature specs: [`specs/`](./specs/) (001–010).
+- Per-feature specs: [`specs/`](./specs/) (001–011).
 - Product principles: [`.specify/memory/constitution.md`](./.specify/memory/constitution.md) (version 1.0.1).
 - F-Droid (Mode B): [`docs/fdroid.md`](./docs/fdroid.md).
 

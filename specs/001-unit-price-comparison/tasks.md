@@ -561,6 +561,21 @@ to six offers with a remove control on each offer, requested in
 Cadence: PR AN → PR AO → PR AP (release cut, target **0.1.15**). See
 [`specs/011-more-offers/`](../../specs/011-more-offers/).
 
+### PR AO — `feat/040-more-offers-impl` *(feature 011 — implementation)*
+
+`MAX_OFFERS` = 6 with names from one `offer_title` string, an ✕ on each
+offer card that removes it (Undo when it had input), Undo reason kept in
+saved state, focus cleared on reset and removal so the keyboard never covers
+Undo, JVM + instrumented tests
+([#86](https://github.com/mablanco/pricegrab/pull/86)).
+
+### PR AP — `chore/041-fdroid-doc-sync-v0.1.15` *(feature 011 — release cut)*
+
+versionCode 16 / **0.1.15**, changelogs en/es for code 16 (six offers and
+the Italian translation from #77), README, `docs/fdroid.md` +
+`docs/project-status.md`. No icon regen. Tag `v0.1.15` from `main`, then
+close issue #81.
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo

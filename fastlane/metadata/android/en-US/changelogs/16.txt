@@ -1,0 +1,5 @@
+Up to six offers and Italian:
+• Compare up to six offers (A–F) instead of three.
+• Each offer has its own ✕ to remove it; the remaining offers are relabelled in order, and Undo brings it back.
+• Removing an offer or resetting closes the keyboard, so Undo stays visible.
+• Italian translation, thanks to marco-acorte.

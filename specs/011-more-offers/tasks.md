@@ -137,11 +137,11 @@ contracts/offer-list.md, quickstart.md
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T023 Full gate from `android/`: `lintDebug`, `detekt`,
+- [x] T023 Full gate from `android/`: `lintDebug`, `detekt`,
       `testDebugUnitTest`, `jacocoTestReport`, `connectedDebugAndroidTest`.
 - [x] T024 Run `deslop-code` on the branch diff.
-- [ ] T025 Manual [quickstart.md](./quickstart.md) on Marco's device.
-- [ ] T026 Release prep **AP**: 0.1.15 / versionCode 16, changelogs
+- [x] T025 Manual [quickstart.md](./quickstart.md) on Marco's device.
+- [x] T026 Release prep **AP**: 0.1.15 / versionCode 16, changelogs
       `16.txt` en / es, README (version link + "up to six offers" in
       tagline, intro and feature list), `docs/fdroid.md`,
       `docs/project-status.md`, ledger AO / AP.
