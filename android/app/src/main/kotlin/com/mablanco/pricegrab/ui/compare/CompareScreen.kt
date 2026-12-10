@@ -422,6 +422,7 @@ private fun OfferCardHeader(title: String, onRemove: (() -> Unit)?, testTagPrefi
         IconButton(
             onClick = onRemove,
             modifier = Modifier
+                .size(REMOVE_OFFER_TOUCH_TARGET)
                 .testTag("${testTagPrefix}_remove")
                 .semantics { contentDescription = removeDescription },
         ) {
@@ -623,3 +624,6 @@ const val TEST_TAG_SETTINGS_OPEN: String = "settings_open"
 const val TEST_TAG_BRANDMARK: String = "brandmark"
 
 private val BRANDMARK_SIZE = 24.dp
+
+// Material 3's IconButton is 40 dp; the constitution asks for 48 dp targets.
+private val REMOVE_OFFER_TOUCH_TARGET = 48.dp

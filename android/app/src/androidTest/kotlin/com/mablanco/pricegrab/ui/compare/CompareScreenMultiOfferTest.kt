@@ -40,7 +40,7 @@ class CompareScreenMultiOfferTest {
 
         for (index in 0 until MAX_OFFERS) {
             composeRule.onNodeWithTag("${offerTestTag(index)}_price").performScrollTo().assertIsDisplayed()
-            composeRule.onNodeWithText(composeRule.activity.offerName(index)).assertIsDisplayed()
+            composeRule.onNodeWithText(composeRule.activity.offerName(index)).performScrollTo().assertIsDisplayed()
             composeRule.onNodeWithTag("${offerTestTag(index)}_remove").assertIsDisplayed()
         }
         composeRule.onNodeWithTag(TEST_TAG_ADD_OFFER).assertDoesNotExist()
@@ -57,6 +57,7 @@ class CompareScreenMultiOfferTest {
         val ctx = composeRule.activity
         composeRule.onNodeWithText(ctx.winnerHeadline(5)).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText(ctx.getString(R.string.result_savings_percent, "50"))
+            .performScrollTo()
             .assertIsDisplayed()
     }
 
