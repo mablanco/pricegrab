@@ -140,9 +140,12 @@ private fun FocusOnFreshResetEffect(
     undoState: UndoState?,
     focusRequester: FocusRequester,
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
     LaunchedEffect(undoState?.expiresAtEpochMillis) {
         if (undoState?.reason == UndoReason.Reset) {
             focusRequester.requestFocus()
+            // The keyboard would cover the Undo snackbar; a tap on the field brings it back.
+            keyboardController?.hide()
         }
     }
 }
