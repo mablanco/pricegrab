@@ -41,9 +41,9 @@ unchanged.
 
 | Event | Snackbar (en / es) | Focus |
 |-------|--------------------|-------|
-| Reset | "Comparison cleared" / unchanged copy | Offer A price |
-| Remove filled Offer C | "Offer C removed" / "Oferta C eliminada", action Undo | price of new Offer C (or last offer) |
-| Remove empty offer | none | same rule |
+| Reset | "Comparison cleared" / unchanged copy | cleared (keyboard closes) |
+| Remove filled Offer C | "Offer C removed" / "Oferta C eliminada", action Undo | cleared (keyboard closes) |
+| Remove empty offer | none | cleared (keyboard closes) |
 
 | Accessibility | Value |
 |---------------|-------|

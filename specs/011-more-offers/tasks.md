@@ -91,7 +91,7 @@ contracts/offer-list.md, quickstart.md
 - [x] T013 [P] [US2] Create `androidTest/ui/compare/CompareScreenRemoveOfferTest.kt`:
       remove filled Offer C → snackbar "Offer C removed", Undo restores;
       remove empty → no snackbar; no remove control at two offers; focus
-      on the next offer's price field after removal.
+      cleared after removal *(changed after device QA, research §6)*.
 - [x] T014 [US2] Move existing `TEST_TAG_REMOVE_OFFER` usages
       (`CompareScreenMultiOfferTest`, `CompareScreenCompactRowTest`,
       helpers) to the per-offer remove tag.
@@ -104,8 +104,8 @@ contracts/offer-list.md, quickstart.md
 - [x] T016 [US2] `CompareScreen.kt`: `onRemoveOffer: (Int) -> Unit`;
       title row with close `IconButton` when `offers.size > MIN_OFFERS`;
       bottom row keeps only "Add offer"; snackbar message by
-      `UndoReason`; reset focus effect only for `Reset`; per-slot
-      `FocusRequester` and post-removal focus.
+      `UndoReason`; clear focus on reset and removal so the keyboard
+      never covers Undo *(replaces the per-slot focus plan, research §6)*.
 - [x] T017 [US2] *(No new preview: the existing three-offer preview now
       shows the remove controls.)* Update `CompareScreenPreviews.kt` for the new signature
       and add a five-offer preview.

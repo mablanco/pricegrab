@@ -81,17 +81,24 @@ row looks exactly as today.
 hard with TalkBack. Overflow menu per card — rejected: two taps for a
 common action.
 
-## 6. Focus after removal
+## 6. Focus after removal and reset
 
-**Decision**: The stateless `CompareScreen` keeps one `FocusRequester`
-per slot index and a local `pendingFocusIndex`. After calling
-`onRemoveOffer(index)`, it requests focus on `min(index, newSize - 1)`'s
-price field once the list has recomposed. The reset focus effect only
-fires for `UndoReason.Reset`.
+**First decision (superseded)**: move focus to the price field of the offer
+that took the removed one's place, and keep feature 002's "focus Price A
+after reset".
 
-**Rationale**: Focus is a UI concern; keeping it out of the ViewModel
-avoids one-shot event plumbing. Without it, TalkBack focus would drop to
-the top of the screen when the focused button disappears.
+**Device QA (2026-12-10)**: focusing a price field opens the soft
+keyboard, which covers the Undo snackbar. Hiding the keyboard right after
+`requestFocus()` races with the asynchronous IME show and only worked on
+the first removal. `KeyboardOptions.showKeyboardOnFocus = false` would
+avoid it, but Compose ignores it for the String-based `OutlinedTextField`
+the app uses.
+
+**Decision**: clear focus (`LocalFocusManager.clearFocus()`) when the
+shopper taps reset or a remove control. The keyboard closes, Undo stays
+visible, and the shopper taps a field to type again. TalkBack announces
+the Undo message; when the removed card's position still exists, its
+remove control stays where accessibility focus was.
 
 ## 7. Snackbar message
 

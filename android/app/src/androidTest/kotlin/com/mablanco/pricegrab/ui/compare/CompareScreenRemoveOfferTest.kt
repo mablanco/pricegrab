@@ -2,6 +2,7 @@ package com.mablanco.pricegrab.ui.compare
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -56,21 +57,14 @@ class CompareScreenRemoveOfferTest {
     }
 
     @Test
-    fun focusMovesToTheOfferThatTookTheRemovedPlace() {
+    fun removingAnOfferDropsFocusSoTheKeyboardDoesNotCoverUndo() {
         fillOffers("1", "2", "3", "4")
+        composeRule.onNodeWithTag("offerD_quantity").assertIsFocused()
 
         composeRule.onNodeWithTag("offerB_remove").performScrollTo().performClick()
 
-        composeRule.onNodeWithTag("offerB_price").assertIsFocused().assertTextContains("3")
-    }
-
-    @Test
-    fun removingTheLastOfferFocusesTheNewLastOne() {
-        fillOffers("1", "2", "3")
-
-        composeRule.onNodeWithTag("offerC_remove").performScrollTo().performClick()
-
-        composeRule.onNodeWithTag("offerB_price").assertIsFocused()
+        composeRule.onNodeWithTag("offerB_price").assertIsNotFocused()
+        composeRule.onNodeWithTag("offerC_quantity").assertIsNotFocused()
     }
 
     private fun fillOffers(vararg prices: String) {

@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -28,7 +29,8 @@ import org.junit.runner.RunWith
  *      replaces the winner headline with the neutral placeholder;
  *  (b) the Reset icon is disabled on cold launch and becomes enabled
  *      after typing into any field;
- *  (c) after Reset, keyboard focus moves to the Price A field
+ *  (c) after Reset, no field keeps focus, so the keyboard closes and the
+ *      Undo snackbar stays visible (feature 011 replaced the Price A focus)
  *      (FR-005.3).
  */
 @RunWith(AndroidJUnit4::class)
@@ -69,7 +71,7 @@ class CompareScreenResetTest {
     }
 
     @Test
-    fun resetMovesFocusToPriceA() {
+    fun resetDropsFocusSoTheKeyboardDoesNotCoverUndo() {
         composeRule.onNodeWithTag("offerA_price").performTextInput("2.50")
         composeRule.onNodeWithTag("offerA_quantity").performTextInput("500")
         composeRule.onNodeWithTag("offerB_price").performTextInput("4.00")
@@ -81,7 +83,8 @@ class CompareScreenResetTest {
         composeRule.onNodeWithTag(TEST_TAG_RESET).performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithTag("offerA_price").assert(isFocusedMatcher())
+        composeRule.onNodeWithTag("offerA_price").assertIsNotFocused()
+        composeRule.onNodeWithTag("offerB_quantity").assertIsNotFocused()
     }
 
     @Test
@@ -113,9 +116,6 @@ class CompareScreenResetTest {
         composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit")
             .assert(hasText(ctx.getString(R.string.unit_code_kg)))
     }
-
-    private fun isFocusedMatcher(): SemanticsMatcher =
-        SemanticsMatcher.expectValue(SemanticsProperties.Focused, true)
 
     private fun hasEmptyEditableText(): SemanticsMatcher =
         SemanticsMatcher("EditableText is empty or absent") { node ->
