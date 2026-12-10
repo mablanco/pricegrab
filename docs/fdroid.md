@@ -83,9 +83,9 @@ Repo: https://github.com/mablanco/pricegrab.git
 Binaries: https://github.com/mablanco/pricegrab/releases/download/v%v/app-release.apk
 
 Builds:
-  - versionName: 0.1.14
-    versionCode: 15
-    commit: 2850c1dade4504c16d4c772b791396e2da9e6052
+  - versionName: 0.1.15
+    versionCode: 16
+    commit: 63e82c8180ee9d1769fee3d5e5109ed99357a997
     subdir: android/app
     gradle:
       - yes
@@ -94,8 +94,8 @@ AllowedAPKSigningKeys: 70a9709ce5a4829668d9d50411b959bb90ad2e19d02e2069ad0ff3528
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.14
-CurrentVersionCode: 15
+CurrentVersion: 0.1.15
+CurrentVersionCode: 16
 ```
 
 **Why these fields.**
@@ -429,7 +429,16 @@ What it took to get to the current state, in chronological order:
     changelogs for code 15. No icon regen, no build config change. The
     currency preference uses the existing `appearance_preferences`
     DataStore file, so backup rules are unchanged. Same signing key,
-    same Mode B contract.
+    same Mode B contract. Outcome: tagged 2026-12-09; F-Droid pickup
+    pending as of 2026-12-10.
+19. **Upstream playbook sync for v0.1.15** (2026-12-10): feature 011
+    (up to six offers with a remove control on each, #86) and the Italian
+    translation (#77) land on `main`, together with the Compose BOM
+    2026.11.01 / compileSdk 37.1 bump (#84). This PR AP bumps to `0.1.15` /
+    `versionCode` 16 and en/es changelogs for code 16. `localeFilters` now
+    include `it`. No icon regen. Saved state gains two Undo keys; no new
+    persisted files, so backup rules are unchanged. Same signing key, same
+    Mode B contract.
 
 The byte-for-byte reproducibility verification for the **first**
 publication happened on F-Droid's main build farm via `fdroid publish`
