@@ -48,7 +48,7 @@
 | 13 | 0.1.12 | Security hardening (launch-extras state, backup rules, release CI) |
 | 14 | 0.1.13 | Toolchain upgrade (Gradle 9.9, AGP 9.5, Kotlin 2.4, compileSdk 37) |
 | 15 | 0.1.14 | Length units (cm, m) + currency symbol |
-| 16 | 0.1.15 | Up to six offers with per-offer remove + Italian translation |
+| 16 | 0.1.15 | Up to six offers with per-offer remove (the Italian strings were left out of the APK; fixed in 0.1.16) |
 
 ## Spec Kit cadence
 
@@ -68,8 +68,9 @@ Global PR letter ledger lives in `specs/001-unit-price-comparison/tasks.md`.
 | 011 | AN | AO | AP → v0.1.15 |
 | hardening | — | #60, #62 | AG → v0.1.12 |
 | toolchain | — | #69 | AH → v0.1.13 |
+| italian hotfix | — | AQ | → v0.1.16 |
 
-Next free letter after **AP**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
+Next free letter after **AQ**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
 
 **Version policy cue for agents**: When a later feature would warrant a
 **MINOR** bump (0.2.0+), **prompt Marco** before choosing the version —

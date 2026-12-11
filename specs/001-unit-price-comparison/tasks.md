@@ -576,6 +576,13 @@ the Italian translation from #77), README, `docs/fdroid.md` +
 `docs/project-status.md`. No icon regen. Tag `v0.1.15` from `main`, then
 close issue #81.
 
+### PR AQ — `fix/042-ship-italian-strings` *(hotfix, target 0.1.16)*
+
+v0.1.15 shipped without Italian: the strings sat in `values-it-rIT`, and
+`localeFilters` `it` drops that folder. Moves them to `values-it` and adds an
+instrumented test that reads `es`, `it` and the English fallback from the
+installed APK.
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo
