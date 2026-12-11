@@ -1,0 +1,3 @@
+Italiano y arreglo de la barra de estado:
+• Ahora sí se incluye la traducción al italiano; la 0.1.15 la dejó fuera por error. Gracias de nuevo a marco-acorte.
+• Con la app en tema Oscuro o Claro, los iconos de la barra de estado siguen ese tema y no el del sistema, así que se ven bien.
