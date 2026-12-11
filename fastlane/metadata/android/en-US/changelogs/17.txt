@@ -1,0 +1,3 @@
+Italian translation and a status bar fix:
+• The Italian translation now really ships; 0.1.15 left it out of the app by mistake. Thanks again to marco-acorte.
+• With the app set to Dark or Light, the status bar icons follow that theme instead of the system one, so they stay visible.

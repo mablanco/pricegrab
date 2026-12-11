@@ -83,9 +83,9 @@ Repo: https://github.com/mablanco/pricegrab.git
 Binaries: https://github.com/mablanco/pricegrab/releases/download/v%v/app-release.apk
 
 Builds:
-  - versionName: 0.1.15
-    versionCode: 16
-    commit: 63e82c8180ee9d1769fee3d5e5109ed99357a997
+  - versionName: 0.1.16
+    versionCode: 17
+    commit: f2d52a83883cf20bac06ea744103484d8e27e838
     subdir: android/app
     gradle:
       - yes
@@ -94,8 +94,8 @@ AllowedAPKSigningKeys: 70a9709ce5a4829668d9d50411b959bb90ad2e19d02e2069ad0ff3528
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.15
-CurrentVersionCode: 16
+CurrentVersion: 0.1.16
+CurrentVersionCode: 17
 ```
 
 **Why these fields.**
@@ -438,7 +438,15 @@ What it took to get to the current state, in chronological order:
     `versionCode` 16 and en/es changelogs for code 16. `localeFilters` now
     include `it`. No icon regen. Saved state gains two Undo keys; no new
     persisted files, so backup rules are unchanged. Same signing key, same
-    Mode B contract.
+    Mode B contract. Outcome: tagged 2026-12-10, but the APK shipped without
+    the Italian strings (`values-it-rIT` is dropped by the `it` locale
+    filter). F-Droid pickup pending as of 2026-12-11.
+20. **Upstream playbook sync for v0.1.16** (2026-12-11): hotfix release.
+    #88 moves the Italian strings to `values-it` so the APK carries them;
+    #89 makes the status bar icons follow the in-app theme. This PR AS
+    bumps to `0.1.16` / `versionCode` 17 and en/es changelogs for code 17.
+    No icon regen, no new persisted state. Same signing key, same Mode B
+    contract.
 
 The byte-for-byte reproducibility verification for the **first**
 publication happened on F-Droid's main build farm via `fdroid publish`

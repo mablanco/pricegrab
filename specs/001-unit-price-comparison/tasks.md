@@ -590,6 +590,12 @@ mode, so with the app forced to Dark on a light system the icons were dark on
 a dark bar. `PriceGrabTheme` now sets the status bar appearance from the
 in-app theme; instrumented test included.
 
+### PR AS — `chore/044-fdroid-doc-sync-v0.1.16` *(hotfix release cut)*
+
+versionCode 17 / **0.1.16**, changelogs en/es for code 17, README,
+`docs/fdroid.md` + `docs/project-status.md`. No icon regen. Tag `v0.1.16`
+from `main`.
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo

@@ -145,7 +145,7 @@ contracts/offer-list.md, quickstart.md
       `16.txt` en / es, README (version link + "up to six offers" in
       tagline, intro and feature list), `docs/fdroid.md`,
       `docs/project-status.md`, ledger AO / AP.
-- [ ] T027 After `v0.1.15`: comment on issue #81 and close it.
+- [x] T027 After `v0.1.15`: comment on issue #81 and close it.
 
 ---
 
