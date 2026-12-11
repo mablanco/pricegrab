@@ -583,6 +583,13 @@ v0.1.15 shipped without Italian: the strings sat in `values-it-rIT`, and
 instrumented test that reads `es`, `it` and the English fallback from the
 installed APK.
 
+### PR AR — `fix/043-status-bar-icons` *(hotfix, target 0.1.16)*
+
+`enableEdgeToEdge()` took the status bar icon colour from the system dark
+mode, so with the app forced to Dark on a light system the icons were dark on
+a dark bar. `PriceGrabTheme` now sets the status bar appearance from the
+in-app theme; instrumented test included.
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo

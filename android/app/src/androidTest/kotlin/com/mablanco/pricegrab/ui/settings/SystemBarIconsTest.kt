@@ -17,9 +17,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The status and navigation bar icons follow the in-app theme, not the
- * system dark mode: with the app forced to Dark on a light system, dark icons
- * would vanish against the dark top bar.
+ * The status bar icons follow the in-app theme, not the system dark mode:
+ * with the app forced to Dark on a light system, dark icons would vanish
+ * against the dark top bar. The navigation bar keeps the system scrim from
+ * enableEdgeToEdge(), so its icons stay legible either way.
  */
 @RunWith(AndroidJUnit4::class)
 class SystemBarIconsTest {
@@ -37,24 +38,23 @@ class SystemBarIconsTest {
     }
 
     @Test
-    fun barIconsFollowTheInAppTheme() {
+    fun statusBarIconsFollowTheInAppTheme() {
         composeRule.onNodeWithTag(TEST_TAG_SETTINGS_OPEN).performClick()
 
         composeRule.onNodeWithTag(TEST_TAG_THEME_DARK).performClick()
         composeRule.waitForIdle()
-        assertLightBarIcons(false)
+        assertLightStatusBarIcons(false)
 
         composeRule.onNodeWithTag(TEST_TAG_THEME_LIGHT).performClick()
         composeRule.waitForIdle()
-        assertLightBarIcons(true)
+        assertLightStatusBarIcons(true)
     }
 
-    private fun assertLightBarIcons(expected: Boolean) {
+    private fun assertLightStatusBarIcons(expected: Boolean) {
         composeRule.runOnUiThread {
             val window = composeRule.activity.window
             val controller = WindowCompat.getInsetsController(window, window.decorView)
             assertEquals(expected, controller.isAppearanceLightStatusBars)
-            assertEquals(expected, controller.isAppearanceLightNavigationBars)
         }
     }
 }
