@@ -1,0 +1,1 @@
+Confronta fino a sei offerte al supermercato e trova la più conveniente.

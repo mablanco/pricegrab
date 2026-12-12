@@ -601,7 +601,8 @@ from `main`.
 New en/es short and full descriptions: up to six offers, units, currency
 symbol, Reset/Undo, themes with opt-in Material You, ES/EN/IT. They also
 drop the old "full dynamic colour" claim. Five new phone screenshots each
-for en-US, es-ES and the new it-IT, replacing the v0.1.0 set.
+for en-US, es-ES and the new it-IT, replacing the v0.1.0 set. First
+it-IT listing texts (title, short and full description).
 
 ### Notes
 
