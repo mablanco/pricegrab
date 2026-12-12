@@ -20,16 +20,24 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mablanco.pricegrab.R
 import com.mablanco.pricegrab.core.model.QuantityUnit
 
 // Room for three-letter codes (uds) plus trailing chevron with inset padding.
 internal val UNIT_SELECTOR_WIDTH = 100.dp
+
+// Start padding (16 dp) plus the chevron slot (52 dp measured on device) and a
+// little slack; the code text gets whatever the selector width leaves over.
+private val UNIT_FIELD_CHROME_WIDTH = 72.dp
 
 private val UNIT_FIELD_TRAILING_ICON_PADDING = 12.dp
 
@@ -44,11 +52,12 @@ internal fun QuantityUnitSelector(
 ) {
     var expanded by remember { mutableStateOf(false) }
     val unitDescription = stringResource(R.string.cd_quantity_unit, offerTitle)
+    val textStyle = MaterialTheme.typography.bodyLarge
 
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = it },
-        modifier = modifier.requiredWidth(UNIT_SELECTOR_WIDTH),
+        modifier = modifier.requiredWidth(unitSelectorWidth(textStyle)),
     ) {
         OutlinedTextField(
             value = stringResource(selectedUnit.codeRes()),
@@ -56,7 +65,7 @@ internal fun QuantityUnitSelector(
             readOnly = true,
             singleLine = true,
             label = null,
-            textStyle = MaterialTheme.typography.bodyLarge,
+            textStyle = textStyle,
             trailingIcon = {
                 Box(
                     Modifier.padding(
@@ -93,6 +102,22 @@ internal fun QuantityUnitSelector(
                 )
             }
         }
+    }
+}
+
+/**
+ * [UNIT_SELECTOR_WIDTH] at default font size; wider when large fonts would
+ * otherwise clip the longest unit code (fl oz, pulg, uds). Every selector
+ * gets the same width so the offer rows stay aligned.
+ */
+@Composable
+private fun unitSelectorWidth(textStyle: TextStyle): Dp {
+    val codes = QuantityUnit.entries.map { stringResource(it.codeRes()) }
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(codes, textStyle, density) {
+        val widestCode = codes.maxOf { measurer.measure(it, textStyle, maxLines = 1).size.width }
+        maxOf(UNIT_SELECTOR_WIDTH, with(density) { widestCode.toDp() } + UNIT_FIELD_CHROME_WIDTH)
     }
 }
 

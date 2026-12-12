@@ -70,9 +70,9 @@ Global PR letter ledger lives in `specs/001-unit-price-comparison/tasks.md`.
 | hardening | — | #60, #62 | AG → v0.1.12 |
 | toolchain | — | #69 | AH → v0.1.13 |
 | 0.1.16 hotfixes | — | AQ (Italian), AR (status bar) | AS → v0.1.16 |
-| 012 | AU | AV | AW → v0.1.17 |
+| 012 | AU | AV, AW (selector width) | AX → v0.1.17 |
 
-Next free letter after **AW** (AV and AW reserved for 012). Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
+Next free letter after **AX** (AX reserved for the 0.1.17 release cut). Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
 
 **Version policy cue for agents**: When a later feature would warrant a
 **MINOR** bump (0.2.0+), **prompt Marco** before choosing the version —

@@ -216,7 +216,7 @@ fits at 200%.
 - [ ] T031 Manual [quickstart.md](./quickstart.md) on Marco's device (en,
       es, it, TalkBack, 200%, rotation, reset / undo / remove, metric
       regression).
-- [ ] T032 Release prep (separate PR **AW**): versionCode 18 / **0.1.17**
+- [ ] T032 Release prep (separate PR **AX**): versionCode 18 / **0.1.17**
       in `android/app/build.gradle.kts`;
       `fastlane/metadata/android/{en-US,es-ES}/changelogs/18.txt`; store
       descriptions en / es / it mention US units; README version link and

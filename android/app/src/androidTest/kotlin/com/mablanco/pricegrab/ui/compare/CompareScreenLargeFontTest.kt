@@ -196,6 +196,10 @@ class CompareScreenLargeFontTest {
         assertTagVisible("${TEST_TAG_OFFER_A}_unit")
         composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit")
             .assert(hasText(ctx.getString(R.string.unit_code_fl_oz)))
+        val unitWidth = composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit")
+            .fetchSemanticsNode().boundsInRoot.width
+        val defaultWidth = with(composeRule.density) { UNIT_SELECTOR_WIDTH.toPx() }
+        assertTrue("unit selector should grow at 200% font so codes are not clipped", unitWidth > defaultWidth)
         assertAdaptiveTwoRow(TEST_TAG_OFFER_A)
         assertAdaptiveTwoRow(TEST_TAG_OFFER_B)
     }

@@ -186,7 +186,8 @@ file (`DisplayUnit.kt`). `PriceComparator`, `ComparisonGate`,
 |--------|-------------|----------|
 | **AU** | `012-us-units` (this branch) | Spec + plan + research + data-model + contracts + quickstart + tasks (planning only; no app source) |
 | **AV** | `feat/046-us-units-impl` | Implementation + tests |
-| **AW** | `chore/047-fdroid-doc-sync-v0.1.17` | Version, changelogs, store listing, status / F-Droid docs |
+| **AW** | `fix/047-unit-selector-large-font` | Selector width follows the longest code at large font sizes (found in manual QA) |
+| **AX** | `chore/048-fdroid-doc-sync-v0.1.17` | Version, changelogs, store listing, status / F-Droid docs |
 
 Global ledger: `specs/001-unit-price-comparison/tasks.md` gains the AU
 entry in this planning PR.
