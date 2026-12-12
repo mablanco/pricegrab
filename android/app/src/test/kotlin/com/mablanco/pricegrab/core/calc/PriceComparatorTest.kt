@@ -283,6 +283,91 @@ class PriceComparatorTest {
         assertWinner(outcome, index = 2, secondIndex = 0, expectedDelta = "0.001", expectedPercent = "20")
     }
 
+    // ---- Feature 012: US customary units --------------------------------------
+
+    @Test
+    fun `ounces vs pounds - B wins by half a unit per pound`() {
+        val outcome = PriceComparator.compare(
+            a = offer("3.49", "16", QuantityUnit.Ounce),
+            b = offer("5.98", "2", QuantityUnit.Pound),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(1, winner.slotIndex)
+        assertApprox("0.5", winner.perUnitDelta.multiply(QuantityUnit.Pound.toBaseMultiplier), "1e-12")
+        assertApprox("14.3266", winner.percentDelta, "1e-4")
+    }
+
+    @Test
+    fun `gallon vs fluid ounces - A wins`() {
+        val outcome = PriceComparator.compare(
+            a = offer("3.99", "1", QuantityUnit.Gallon),
+            b = offer("2.29", "64", QuantityUnit.FluidOunce),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(0, winner.slotIndex)
+        assertApprox("0.59", winner.perUnitDelta.multiply(QuantityUnit.Gallon.toBaseMultiplier), "1e-12")
+        assertApprox("12.8821", winner.percentDelta, "1e-4")
+    }
+
+    @Test
+    fun `feet vs inches - B wins`() {
+        val outcome = PriceComparator.compare(
+            a = offer("12", "8", QuantityUnit.Foot),
+            b = offer("14", "120", QuantityUnit.Inch),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(1, winner.slotIndex)
+        assertApprox("0.1", winner.perUnitDelta.multiply(QuantityUnit.Foot.toBaseMultiplier), "1e-12")
+        assertApprox("6.6667", winner.percentDelta, "1e-4")
+    }
+
+    @Test
+    fun `sixteen ounces and one pound at the same price tie`() {
+        val outcome = PriceComparator.compare(
+            a = offer("3", "16", QuantityUnit.Ounce),
+            b = offer("3", "1", QuantityUnit.Pound),
+        )
+        assertEquals(ComparisonOutcome.Tie, outcome)
+    }
+
+    @Test
+    fun `kilogram vs pounds - pound offer wins`() {
+        val outcome = PriceComparator.compare(
+            a = offer("10", "1", QuantityUnit.Kilogram),
+            b = offer("8", "2", QuantityUnit.Pound),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(1, winner.slotIndex)
+        assertApprox("0.5359237", winner.perUnitDelta.multiply(QuantityUnit.Pound.toBaseMultiplier), "1e-12")
+        assertApprox("11.8151", winner.percentDelta, "1e-4")
+    }
+
+    @Test
+    fun `kilogram vs pounds - kilogram offer wins`() {
+        val outcome = PriceComparator.compare(
+            a = offer("4", "1", QuantityUnit.Kilogram),
+            b = offer("8", "2", QuantityUnit.Pound),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(0, winner.slotIndex)
+        assertApprox("4.81849", winner.perUnitDelta.multiply(QuantityUnit.Kilogram.toBaseMultiplier), "1e-5")
+    }
+
+    @Test
+    fun `three US mass offers - cheapest per pound wins vs second cheapest`() {
+        // per lb: A = 3.49, B = 2.99, C = 3.20 → B wins vs C
+        val outcome = PriceComparator.compareMany(
+            listOf(
+                0 to offer("3.49", "16", QuantityUnit.Ounce),
+                1 to offer("5.98", "2", QuantityUnit.Pound),
+                2 to offer("1.60", "8", QuantityUnit.Ounce),
+            ),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(1, winner.slotIndex)
+        assertEquals(2, winner.secondSlotIndex)
+    }
+
     // ---- Helpers -------------------------------------------------------------
 
     private fun offer(price: String, quantity: String, unit: QuantityUnit): Offer =

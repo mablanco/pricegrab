@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.mablanco.pricegrab.MainActivity
 import com.mablanco.pricegrab.R
 import com.mablanco.pricegrab.core.format.MoneyFormatter
@@ -25,7 +26,8 @@ internal fun AndroidComposeTestRule<*, MainActivity>.selectUnit(
     @StringRes unitNameRes: Int,
 ) {
     onNodeWithTag(testTag).performClick()
-    onNodeWithContentDescription(activity.getString(unitNameRes)).performClick()
+    // The menu scrolls once US units push pcs below small screens' fold.
+    onNodeWithContentDescription(activity.getString(unitNameRes)).performScrollTo().performClick()
     waitForIdle()
 }
 

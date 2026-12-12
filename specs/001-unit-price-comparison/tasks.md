@@ -613,6 +613,13 @@ winning offer's unit system (per lb / gal / ft vs per kg / L / m). No
 Android source. Cadence: PR AU → PR AV → PR AW (release cut, target
 **0.1.17**). See [`specs/012-us-units/`](../../specs/012-us-units/).
 
+### PR AV — `feat/046-us-units-impl` *(feature 012 — implementation)*
+
+oz, lb, fl oz, gal, in and ft in the unit selector with exact factors to g,
+ml and cm; `DisplayUnit` replaces `Dimension.displayUnitScale` so savings
+follow the winner (per lb / gal / ft or per kg / L / m); strings in en, es
+(`pulg`, `pie`) and it; JVM + instrumented tests.
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo

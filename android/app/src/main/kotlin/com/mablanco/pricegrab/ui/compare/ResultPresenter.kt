@@ -2,7 +2,7 @@ package com.mablanco.pricegrab.ui.compare
 
 import com.mablanco.pricegrab.core.format.LocaleNumberFormatter
 import com.mablanco.pricegrab.core.model.ComparisonOutcome
-import com.mablanco.pricegrab.core.model.Dimension
+import com.mablanco.pricegrab.core.model.DisplayUnit
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.util.Locale
@@ -11,9 +11,9 @@ import java.util.Locale
  * Pure presentation layer that turns a [ComparisonOutcome] into the
  * locale-formatted savings strings the result row needs:
  *
- * - `perUnitDelta` — the absolute savings in **display** units (per kg, per L,
- *   or per piece), e.g. `"1"` for a base delta of 0.001 €/g. Up to six
- *   decimal places, trailing zeros stripped.
+ * - `perUnitDelta` — the absolute savings in the winner's [DisplayUnit]
+ *   (per kg, per lb, per L, …), e.g. `"1"` for a base delta of 0.001 €/g
+ *   shown per kg. Up to six decimal places, trailing zeros stripped.
  * - `percentDelta` — the relative savings rounded to at most one decimal
  *   place, e.g. `"20"`, `"16.7"`, or `"100"`. The literal `%` sign is added
  *   by the screen from a `<string>` template, so this presenter does no
@@ -21,22 +21,22 @@ import java.util.Locale
  *   resource bundle.
  *
  * Returns `null` when there are no savings to show — either the result is
- * a tie, no outcome has been computed yet, or [dimension] is unknown.
+ * a tie, no outcome has been computed yet, or [displayUnit] is unknown.
  */
 object ResultPresenter {
 
     fun present(
         outcome: ComparisonOutcome?,
-        dimension: Dimension?,
+        displayUnit: DisplayUnit?,
         locale: Locale,
     ): SavingsPresentation? {
-        if (dimension == null) return null
+        if (displayUnit == null) return null
         return when (outcome) {
             null, ComparisonOutcome.Tie -> null
             is ComparisonOutcome.Winner -> format(
                 outcome.perUnitDelta,
                 outcome.percentDelta,
-                dimension,
+                displayUnit,
                 locale,
             )
         }
@@ -45,10 +45,10 @@ object ResultPresenter {
     private fun format(
         perUnitDelta: BigDecimal,
         percentDelta: BigDecimal,
-        dimension: Dimension,
+        displayUnit: DisplayUnit,
         locale: Locale,
     ): SavingsPresentation {
-        val displayDelta = perUnitDelta.multiply(dimension.displayUnitScale)
+        val displayDelta = perUnitDelta.multiply(displayUnit.perBaseUnit)
         return SavingsPresentation(
             perUnitDelta = LocaleNumberFormatter.format(
                 value = displayDelta,

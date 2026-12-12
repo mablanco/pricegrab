@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mablanco.pricegrab.MainActivity
@@ -200,6 +201,33 @@ class CompareScreenAccessibilityTest {
             .assert(hasContentDescriptionContaining(ctx.getString(R.string.unit_name_metre)))
         composeRule.onNodeWithTag("offerB_quantity")
             .assert(hasContentDescriptionContaining(ctx.getString(R.string.unit_name_centimetre)))
+        composeRule.onNodeWithTag("result").assert(hasContentDescriptionContaining(savings))
+    }
+
+    @Test
+    fun usUnitOptionsAnnounceFullNamesAndResultReadsPerPound() {
+        val ctx = composeRule.activity
+        composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit").performClick()
+        listOf(R.string.unit_name_fluid_ounce, R.string.unit_name_foot).forEach { nameRes ->
+            composeRule.onNodeWithContentDescription(ctx.getString(nameRes))
+                .performScrollTo()
+                .assertIsDisplayed()
+        }
+        composeRule.onNodeWithContentDescription(ctx.getString(R.string.unit_name_ounce))
+            .performScrollTo()
+            .performClick()
+
+        composeRule.onNodeWithTag("offerA_price").performTextInput("3.49")
+        composeRule.onNodeWithTag("offerA_quantity").performTextInput("16")
+        composeRule.onNodeWithTag("offerB_price").performTextInput("5.98")
+        composeRule.onNodeWithTag("offerB_quantity").performTextInput("2")
+        composeRule.selectUnit("${TEST_TAG_OFFER_B}_unit", R.string.unit_name_pound)
+
+        val savings = ctx.getString(
+            R.string.result_savings_per_lb,
+            ctx.expectedMoney("0.5"),
+            ctx.offerName(0),
+        )
         composeRule.onNodeWithTag("result").assert(hasContentDescriptionContaining(savings))
     }
 }

@@ -1,5 +1,7 @@
 package com.mablanco.pricegrab.ui.compare
 
+import android.content.Context
+import androidx.annotation.StringRes
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -7,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mablanco.pricegrab.MainActivity
 import com.mablanco.pricegrab.R
@@ -124,7 +127,54 @@ class CompareScreenUnitsTest {
     }
 
     @Test
-    fun unitMenuListsLengthUnitsBetweenVolumeAndPieces() {
+    fun ouncesVsPoundsShowsPerPoundSavings() {
+        enterOffer(0, "3.49", "16", R.string.unit_name_ounce)
+        enterOffer(1, "5.98", "2", R.string.unit_name_pound)
+
+        val ctx = composeRule.activity
+        composeRule.onNodeWithText(ctx.winnerHeadline(1)).assertIsDisplayed()
+        composeRule.onNodeWithText(ctx.savingsLine(R.string.result_savings_per_lb, "0.5", 0))
+            .assertIsDisplayed()
+        composeRule.onNodeWithText(ctx.getString(R.string.result_savings_percent, "14.3"))
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun gallonVsFluidOuncesShowsPerGallonSavings() {
+        enterOffer(0, "3.99", "1", R.string.unit_name_gallon)
+        enterOffer(1, "2.29", "64", R.string.unit_name_fluid_ounce)
+
+        val ctx = composeRule.activity
+        composeRule.onNodeWithText(ctx.savingsLine(R.string.result_savings_per_gal, "0.59", 1))
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun feetVsInchesShowsPerFootSavings() {
+        enterOffer(0, "12", "8", R.string.unit_name_foot)
+        enterOffer(1, "14", "120", R.string.unit_name_inch)
+
+        val ctx = composeRule.activity
+        composeRule.onNodeWithText(ctx.savingsLine(R.string.result_savings_per_ft, "0.1", 0))
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun kilogramVsPoundsSavingsFollowTheWinner() {
+        enterOffer(0, "10", "1", R.string.unit_name_kilogram)
+        enterOffer(1, "8", "2", R.string.unit_name_pound)
+
+        val ctx = composeRule.activity
+        composeRule.onNodeWithText(ctx.savingsLine(R.string.result_savings_per_lb, "0.535924", 0))
+            .assertIsDisplayed()
+
+        composeRule.onNodeWithTag("offerA_price").performTextReplacement("4")
+        composeRule.onNodeWithText(ctx.savingsLine(R.string.result_savings_per_kg, "4.81849", 1))
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun unitMenuListsMetricThenUsUnitsThenPieces() {
         composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit").performClick()
         val ctx = composeRule.activity
         val tops = listOf(
@@ -134,12 +184,29 @@ class CompareScreenUnitsTest {
             R.string.unit_name_litre,
             R.string.unit_name_centimetre,
             R.string.unit_name_metre,
+            R.string.unit_name_ounce,
+            R.string.unit_name_pound,
+            R.string.unit_name_fluid_ounce,
+            R.string.unit_name_gallon,
+            R.string.unit_name_inch,
+            R.string.unit_name_foot,
             R.string.unit_name_piece,
         ).map { nameRes ->
             composeRule.onNodeWithContentDescription(ctx.getString(nameRes))
-                .fetchSemanticsNode().boundsInRoot.top
+                // boundsInRoot is clipped to the menu viewport; pcs sits below it.
+                .fetchSemanticsNode().positionInRoot.y
         }
 
         assertEquals(tops.sorted(), tops)
     }
+
+    private fun enterOffer(index: Int, price: String, quantity: String, @StringRes unitNameRes: Int) {
+        val tag = offerTestTag(index)
+        composeRule.onNodeWithTag("${tag}_price").performTextInput(price)
+        composeRule.onNodeWithTag("${tag}_quantity").performTextInput(quantity)
+        composeRule.selectUnit("${tag}_unit", unitNameRes)
+    }
+
+    private fun Context.savingsLine(@StringRes templateRes: Int, amount: String, versusIndex: Int): String =
+        getString(templateRes, expectedMoney(amount), offerName(versusIndex))
 }

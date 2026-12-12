@@ -76,4 +76,19 @@ class CompareScreenIncompatibleUnitsTest {
         composeRule.onNodeWithText(error).assertDoesNotExist()
         composeRule.onNodeWithText(winner).assertIsDisplayed()
     }
+
+    @Test
+    fun poundVsLitreShowsError() {
+        composeRule.onNodeWithTag("offerA_price").performTextInput("5.98")
+        composeRule.onNodeWithTag("offerA_quantity").performTextInput("2")
+        composeRule.selectUnit("${TEST_TAG_OFFER_A}_unit", R.string.unit_name_pound)
+        composeRule.onNodeWithTag("offerB_price").performTextInput("2")
+        composeRule.onNodeWithTag("offerB_quantity").performTextInput("1")
+        composeRule.selectUnit("${TEST_TAG_OFFER_B}_unit", R.string.unit_name_litre)
+
+        val ctx = composeRule.activity
+        composeRule.onNodeWithText(ctx.getString(R.string.error_incompatible_units)).assertIsDisplayed()
+        composeRule.onNodeWithText(ctx.winnerHeadline(0)).assertDoesNotExist()
+        composeRule.onNodeWithText(ctx.winnerHeadline(1)).assertDoesNotExist()
+    }
 }
