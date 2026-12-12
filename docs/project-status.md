@@ -71,7 +71,7 @@ Global PR letter ledger lives in `specs/001-unit-price-comparison/tasks.md`.
 | toolchain | — | #69 | AH → v0.1.13 |
 | 0.1.16 hotfixes | — | AQ (Italian), AR (status bar) | AS → v0.1.16 |
 
-Next free letter after **AS**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
+Next free letter after **AT**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
 
 **Version policy cue for agents**: When a later feature would warrant a
 **MINOR** bump (0.2.0+), **prompt Marco** before choosing the version —
@@ -98,7 +98,7 @@ History (short): 0.86 → 0.82 → 0.76 → 0.72 scale; Y nudge planned ~−95 s
 3. **GitHub Issues** — empty as of 2026-07-19; backlog lives here + Out of Scope sections in specs.
 4. **F-Droid pickup** — `v0.1.12` and `v0.1.13` (first Gradle 9 / AGP 9 build) both verified under Mode B; F-Droid published them about 5 and 3 days after tagging.
 5. **Signing secrets** — live only in the `release` GitHub Environment (deployment policy: `v*` tags). Repository-level `SIGNING_*` secrets were deleted on 2026-11-12 after v0.1.12 signed successfully from the environment. Keystore + passphrase are backed up outside the repo.
-6. **Tag `v0.1.16`** — after this release-prep merges to `main`. Then refresh the store listing (descriptions + screenshots in en/es/it). Watch F-Droid pick up 0.1.16.
+6. **F-Droid pickup of 0.1.16** — `v0.1.16` tagged 2026-12-12. The store listing was refreshed in PR AT (descriptions and five screenshots each in en/es/it).
 
 ## Next-feature cue (planning chat, 2026-07-19)
 

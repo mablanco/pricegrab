@@ -1,36 +1,34 @@
 # Phone screenshots (en-US)
 
-Three screenshots F-Droid shows on the app listing:
+Five screenshots F-Droid shows on the app listing:
 
-| File              | State                                         |
-|-------------------|-----------------------------------------------|
-| `01_empty.png`    | Initial empty form.                           |
-| `02_winner.png`   | Comparison with winner and percent savings.   |
-| `03_tie.png`      | Tie (both per-unit prices identical).         |
+| File                 | State                                                         |
+|----------------------|---------------------------------------------------------------|
+| `01_compare.png`     | Three offers in g and kg (`2.49 / 500 g`, `4.20 / 1 kg`, `1.35 / 250 g`); B wins. |
+| `02_five_offers.png` | Five offers in pieces, scrolled to the result; D wins.        |
+| `03_length.png`      | Length: `49 / 5 m` vs `22 / 250 cm`; B wins.                  |
+| `04_settings.png`    | Settings: theme, Material You, currency symbol.               |
+| `05_dark.png`        | Same comparison as `01` in dark theme.                        |
 
 Captured on a Motorola moto g71 5G running Android 12 (1080×2400,
-420 dpi) against the signed `v0.1.0` APK.
+420 dpi) from debug builds of `main`: 0.1.15 for `en-US`, 0.1.16 for
+`es-ES` and `it-IT`. The screens are the same in both versions. The system
+language was English (United States), so prices show `$` and a decimal
+point.
 
 ## How to regenerate
 
-```bash
-# 1. Install the signed APK for the version you want to document
-adb install -r app-release.apk
+The shots come from a throwaway instrumented test that is not part of the
+repo. Each scenario fills the form with `createAndroidComposeRule<MainActivity>()`
+and then runs `screencap -p` through `UiAutomation.executeShellCommand`:
 
-# 2. Move English to the top of the system locale list
-adb shell am start -a android.settings.LOCALE_SETTINGS
-# (drag "English (United States)" or "English (United Kingdom)" to the top)
+1. Set the system language on the phone (en-US, es-ES or it-IT).
+2. Before each shot, turn on SystemUI demo mode (clock 10:00, battery 100%
+   unplugged, full signal, no notifications).
+3. Hide the keyboard and clear focus before each capture.
+4. Set the in-app theme to Light for `01`–`03` so the system dark mode
+   doesn't leak in. For `05`, use `cmd uimode night yes`.
+5. Run the test with `connectedDebugAndroidTest`, then pull
+   `/sdcard/Download/…` into each locale's `phoneScreenshots/`.
 
-# 3. Launch the app and fill the form manually for each state
-adb shell am start -n com.mablanco.pricegrab/.MainActivity
-
-# 4. Capture
-adb exec-out screencap -p \
-    > fastlane/metadata/android/en-US/images/phoneScreenshots/01_empty.png
-```
-
-The English captures use US-style decimals: empty, `1.99 / 500` vs
-`3.49 / 1000` (B wins) and `2.00 / 500` vs `4.00 / 1000` (tie). Close
-the keyboard before each `screencap`.
-
-Mirror the same set in Spanish under `../../../es-ES/images/phoneScreenshots/`.
+The same set exists for `es-ES` and `it-IT`.

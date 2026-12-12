@@ -1,1 +1,1 @@
-Compara dos precios del súper y descubre cuál sale más barato por unidad.
+Compara hasta seis ofertas del súper y descubre cuál sale más barata por unidad.

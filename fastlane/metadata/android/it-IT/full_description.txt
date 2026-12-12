@@ -1,0 +1,31 @@
+PriceGrab risponde a una domanda precisa che ci si fa al supermercato: <i>quale di queste offerte costa meno per unità?</i>
+
+Inserisci prezzo, quantità e unità di ogni offerta e l'app ti dice subito qual è l'acquisto più conveniente, quanto risparmi per unità rispetto alla successiva più economica e a quanto corrisponde lo sconto in percentuale.
+
+<b>Fino a sei offerte, in qualsiasi unità</b>
+• Confronta da due a sei offerte (A–F). Aggiungine una con un tocco e rimuovi quella che vuoi con la sua ✕.
+• Peso (g, kg), volume (ml, L), lunghezza (cm, m) e pezzi. Puoi mescolare le unità: 500 g contro 1 kg funziona senza problemi.
+• Il risparmio è indicato in denaro e in percentuale, con il simbolo della tua valuta (in base alla tua regione, oppure quello che preferisci).
+• Azzera cancella tutto con un tocco e Annulla lo ripristina.
+
+<b>Pensata per la corsia, non per il laboratorio</b>
+• Material Design 3 con una palette WCAG-AA curata a mano. Tema chiaro, scuro o di sistema, con i colori Material You facoltativi su Android 12+.
+• Inserimento dei decimali secondo la lingua: virgola in italiano e spagnolo, punto in inglese.
+• I dati inseriti e il risultato restano anche se ruoti lo schermo o cambi lingua.
+• Disponibile in italiano, spagnolo e inglese.
+
+<b>Accessibile fin dall'inizio</b>
+• Ogni campo ha una descrizione accessibile localizzata che TalkBack legge.
+• La scheda del risultato è una <i>live region</i> discreta: appena le offerte sono valide, il lettore di schermo annuncia chi vince e quanto risparmi.
+• Un'icona di spunta accompagna l'offerta vincente, così il design funziona anche in scala di grigi e per chi ha difficoltà a distinguere i colori.
+• Funziona con dimensioni del carattere grandi.
+
+<b>Privacy by design</b>
+• 100% offline. L'app non dichiara il permesso INTERNET.
+• Niente analisi, tracciamento, pubblicità o account.
+• Nessun dato lascia mai il dispositivo.
+
+<b>Open source</b>
+• Licenza MIT.
+• Build Android riproducibile, senza dipendenze proprietarie: adatta a F-Droid.
+• Codice sorgente: https://github.com/mablanco/pricegrab

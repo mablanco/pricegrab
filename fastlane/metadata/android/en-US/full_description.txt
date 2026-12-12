@@ -1,16 +1,24 @@
-PriceGrab answers one supermarket question: <i>which of these two products is cheaper per unit?</i>
+PriceGrab answers one supermarket question: <i>which of these offers is cheaper per unit?</i>
 
-Type the price and quantity of offer A and offer B and the app instantly tells you which is the better deal, by how much you save per unit, and how big the relative discount is.
+Type the price, quantity and unit of each offer and the app instantly tells you which one is the best deal, how much you save per unit compared with the next cheapest, and how big the relative discount is.
+
+<b>Up to six offers, any unit</b>
+• Compare from two up to six offers (A–F). Add one with a tap, remove any of them with its ✕.
+• Weight (g, kg), volume (ml, L), length (cm, m) and pieces. Mix units freely: 500 g against 1 kg just works.
+• Savings shown in money and as a percentage, with your currency symbol (taken from your region, or set your own).
+• Reset clears everything in one tap, and Undo brings it back.
 
 <b>Designed for the aisle, not for the lab</b>
-• Material Design 3 with full dynamic-color theming on Android 12+ and a hand-tuned WCAG-AA palette on older devices.
-• Locale-aware decimal input: comma in Spanish, dot in English. No more "is the period a thousands separator?" surprises.
+• Material Design 3 with a hand-tuned WCAG-AA palette. Light, dark or system theme, with optional Material You colours on Android 12+.
+• Locale-aware decimal input: comma in Spanish and Italian, dot in English.
 • Inputs and result survive screen rotation and language changes.
+• Available in English, Spanish and Italian.
 
 <b>Accessibility-first</b>
 • Every field has a localized content description that TalkBack reads.
-• The result card is a polite live region: as soon as both offers parse, the screen reader announces who wins and how much you save.
+• The result card is a polite live region: as soon as the offers parse, the screen reader announces who wins and how much you save.
 • Non-color cue (a check icon) accompanies the winning offer so the design works in grayscale or for color-vision-deficient users.
+• Works with large font sizes.
 
 <b>Privacy by design</b>
 • 100% offline. The app declares no INTERNET permission.
