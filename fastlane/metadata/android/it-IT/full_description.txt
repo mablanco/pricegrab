@@ -4,7 +4,7 @@ Inserisci prezzo, quantità e unità di ogni offerta e l'app ti dice subito qual
 
 <b>Fino a sei offerte, in qualsiasi unità</b>
 • Confronta da due a sei offerte (A–F). Aggiungine una con un tocco e rimuovi quella che vuoi con la sua ✕.
-• Peso (g, kg), volume (ml, L), lunghezza (cm, m) e pezzi. Puoi mescolare le unità: 500 g contro 1 kg funziona senza problemi.
+• Peso (g, kg, oz, lb), volume (ml, L, fl oz, gal), lunghezza (cm, m, in, ft) e pezzi. Puoi mescolare le unità: 500 g contro 1 kg, o 1 kg contro 2 lb, funziona senza problemi.
 • Il risparmio è indicato in denaro e in percentuale, con il simbolo della tua valuta (in base alla tua regione, oppure quello che preferisci).
 • Azzera cancella tutto con un tocco e Annulla lo ripristina.
 

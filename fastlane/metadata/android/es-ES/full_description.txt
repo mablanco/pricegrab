@@ -4,7 +4,7 @@ Escribe el precio, la cantidad y la unidad de cada oferta y la app te dice al in
 
 <b>Hasta seis ofertas, en cualquier unidad</b>
 • Compara de dos a seis ofertas (A–F). Añade una con un toque y quita cualquiera con su ✕.
-• Peso (gr, kg), volumen (ml, l), longitud (cm, m) y unidades. Mezcla unidades sin problema: 500 gr contra 1 kg funciona tal cual.
+• Peso (gr, kg, oz, lb), volumen (ml, l, fl oz, gal), longitud (cm, m, pulg, pie) y unidades. Mezcla unidades sin problema: 500 gr contra 1 kg, o 1 kg contra 2 lb, funciona tal cual.
 • El ahorro se muestra en dinero y en porcentaje, con el símbolo de tu moneda (según tu región, o el que tú elijas).
 • Reiniciar lo borra todo de un toque, y Deshacer lo recupera.
 

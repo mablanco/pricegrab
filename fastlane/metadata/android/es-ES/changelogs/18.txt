@@ -1,0 +1,4 @@
+Unidades de EE. UU.:
+• Nuevas unidades: onzas (oz), libras (lb), onzas líquidas de EE. UU. (fl oz), galones de EE. UU. (gal), pulgadas (pulg) y pies (pie). Se mezclan con las métricas del mismo tipo: 1 kg contra 2 lb funciona tal cual.
+• El ahorro sigue a la oferta ganadora: por lb, por gal o por pie si gana una unidad de EE. UU., y por kg, por l o por m si no.
+• Con letra grande, el selector de unidad se ensancha y códigos como "uds" o "fl oz" ya no se cortan.
