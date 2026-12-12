@@ -193,7 +193,8 @@ class CompareScreenUnitsTest {
             R.string.unit_name_piece,
         ).map { nameRes ->
             composeRule.onNodeWithContentDescription(ctx.getString(nameRes))
-                .fetchSemanticsNode().boundsInRoot.top
+                // boundsInRoot is clipped to the menu viewport; pcs sits below it.
+                .fetchSemanticsNode().positionInRoot.y
         }
 
         assertEquals(tops.sorted(), tops)
