@@ -1,16 +1,24 @@
-PriceGrab resuelve una pregunta muy concreta del supermercado: <i>¿cuál de estos dos productos sale más barato por unidad?</i>
+PriceGrab resuelve una pregunta muy concreta del supermercado: <i>¿cuál de estas ofertas sale más barata por unidad?</i>
 
-Escribe el precio y la cantidad de la oferta A y de la oferta B y la app te dice al instante cuál es la mejor compra, cuánto te ahorras por unidad y qué porcentaje de descuento supone.
+Escribe el precio, la cantidad y la unidad de cada oferta y la app te dice al instante cuál es la mejor compra, cuánto te ahorras por unidad frente a la siguiente más barata y qué porcentaje de descuento supone.
+
+<b>Hasta seis ofertas, en cualquier unidad</b>
+• Compara de dos a seis ofertas (A–F). Añade una con un toque y quita cualquiera con su ✕.
+• Peso (gr, kg), volumen (ml, l), longitud (cm, m) y unidades. Mezcla unidades sin problema: 500 gr contra 1 kg funciona tal cual.
+• El ahorro se muestra en dinero y en porcentaje, con el símbolo de tu moneda (según tu región, o el que tú elijas).
+• Reiniciar lo borra todo de un toque, y Deshacer lo recupera.
 
 <b>Pensada para el pasillo, no para el laboratorio</b>
-• Material Design 3 con color dinámico completo en Android 12+ y una paleta WCAG-AA hecha a mano para dispositivos anteriores.
-• Entrada de decimales según el idioma: coma en español, punto en inglés. Sin sorpresas con el separador de miles.
+• Material Design 3 con una paleta WCAG-AA hecha a mano. Tema claro, oscuro o del sistema, con colores Material You opcionales en Android 12+.
+• Entrada de decimales según el idioma: coma en español e italiano, punto en inglés.
 • Lo escrito y el resultado sobreviven a rotaciones y cambios de idioma.
+• Disponible en español, inglés e italiano.
 
 <b>Accesible desde el primer minuto</b>
 • Cada campo tiene una descripción accesible localizada que TalkBack lee.
-• La tarjeta de resultado es una <i>live region</i> educada: en cuanto las dos ofertas son válidas, el lector de pantalla anuncia quién gana y cuánto te ahorras.
+• La tarjeta de resultado es una <i>live region</i> educada: en cuanto las ofertas son válidas, el lector de pantalla anuncia quién gana y cuánto te ahorras.
 • Un icono de marca de verificación acompaña a la oferta ganadora para que el diseño funcione también en escala de grises o si tienes problemas para distinguir colores.
+• Funciona con tamaños de letra grandes.
 
 <b>Privacidad por diseño</b>
 • 100% sin conexión. La app no declara permiso de INTERNET.

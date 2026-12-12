@@ -1,1 +1,1 @@
-Compare two supermarket prices and find the cheaper one per unit.
+Compare up to six supermarket offers and find the cheapest one per unit.
