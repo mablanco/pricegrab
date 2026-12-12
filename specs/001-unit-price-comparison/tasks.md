@@ -620,6 +620,16 @@ ml and cm; `DisplayUnit` replaces `Dimension.displayUnitScale` so savings
 follow the winner (per lb / gal / ft or per kg / L / m); strings in en, es
 (`pulg`, `pie`) and it; JVM + instrumented tests.
 
+
+### PR AW — `fix/047-unit-selector-large-font` *(feature 012 — QA fix, target 0.1.17)*
+
+Manual QA at 200% font on a real device showed the 100 dp unit selector
+clipping codes wider than two letters (`fl oz`, `pulg`, and `uds` already in
+0.1.16). The selector now measures the longest localized code with the
+current font and grows to fit it, at least 100 dp; all selectors share that
+width. 106 dp in Spanish at 100% font (`pulg`). Large-font test asserts the
+growth.
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo
