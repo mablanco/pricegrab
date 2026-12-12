@@ -630,6 +630,13 @@ current font and grows to fit it, at least 100 dp; all selectors share that
 width. 106 dp in Spanish at 100% font (`pulg`). Large-font test asserts the
 growth.
 
+### PR AX — `chore/048-fdroid-doc-sync-v0.1.17` *(feature 012 — release cut)*
+
+versionCode 18 / **0.1.17**, changelogs en/es/it for code 18, US units in the
+en/es/it store descriptions, README, `docs/fdroid.md` +
+`docs/project-status.md`. No icon regen. Tag `v0.1.17` from `main`, then
+comment on issue #75.
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo

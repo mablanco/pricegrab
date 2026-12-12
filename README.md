@@ -30,9 +30,9 @@ Hace años desarrollé una versión preliminar de esta aplicación. Este proyect
 
 ### Estado del proyecto
 
-**[`v0.1.16`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.16) publicada** en [GitHub Releases](https://github.com/mablanco/pricegrab/releases/latest). En F-Droid el catálogo puede ir un poco por detrás (Mode B / builds reproducibles); el APK firmado de GitHub es la referencia.
+**[`v0.1.17`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.17) publicada** en [GitHub Releases](https://github.com/mablanco/pricegrab/releases/latest). En F-Droid el catálogo puede ir un poco por detrás (Mode B / builds reproducibles); el APK firmado de GitHub es la referencia.
 
-Incluye: hasta **seis ofertas** (`+` y una `✕` en cada oferta), unidades **g / kg / ml / L / cm / m / uds**, ahorro absoluto y en porcentaje, **símbolo de moneda** (automático según la región o personalizado), Reset con Undo, tema claro / oscuro / sistema con Material You opcional, TalkBack, y ES/EN/IT.
+Incluye: hasta **seis ofertas** (`+` y una `✕` en cada oferta), unidades **g / kg / ml / L / cm / m / uds** y de EE. UU. (**oz / lb / fl oz / gal / pulg / pie**), ahorro absoluto y en porcentaje, **símbolo de moneda** (automático según la región o personalizado), Reset con Undo, tema claro / oscuro / sistema con Material You opcional, TalkBack, y ES/EN/IT.
 
 - Estado y backlog: [`docs/project-status.md`](./docs/project-status.md).
 - Cómo se firma y se libera el APK: [`docs/release.md`](./docs/release.md).
@@ -87,9 +87,9 @@ Years ago I built a preliminary version of this application. This project is the
 
 ### Project status
 
-**[`v0.1.16`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.16) is out** on [GitHub Releases](https://github.com/mablanco/pricegrab/releases/latest). The F-Droid catalog may lag slightly (Mode B / reproducible builds); the signed GitHub APK is the source of truth.
+**[`v0.1.17`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.17) is out** on [GitHub Releases](https://github.com/mablanco/pricegrab/releases/latest). The F-Droid catalog may lag slightly (Mode B / reproducible builds); the signed GitHub APK is the source of truth.
 
-Includes: up to **six offers** (`+`, and an `✕` on each offer), units **g / kg / ml / L / cm / m / pcs**, absolute and percent savings, **currency symbol** (automatic from your region or custom), Reset with Undo, light / dark / system theme with optional Material You, TalkBack, and ES/EN/IT.
+Includes: up to **six offers** (`+`, and an `✕` on each offer), units **g / kg / ml / L / cm / m / pcs** plus US units (**oz / lb / fl oz / gal / in / ft**), absolute and percent savings, **currency symbol** (automatic from your region or custom), Reset with Undo, light / dark / system theme with optional Material You, TalkBack, and ES/EN/IT.
 
 - Status and backlog: [`docs/project-status.md`](./docs/project-status.md).
 - How the APK is signed and released: [`docs/release.md`](./docs/release.md).

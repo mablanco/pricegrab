@@ -1,0 +1,4 @@
+US units:
+• New units: ounces (oz), pounds (lb), US fluid ounces (fl oz), US gallons (gal), inches (in) and feet (ft). They mix with metric units of the same kind, so 1 kg against 2 lb just works.
+• Savings follow the winning offer: per lb, per gal or per ft when a US unit wins, per kg, per L or per m otherwise.
+• The unit selector grows with large font sizes, so codes like "fl oz" are no longer cut off.

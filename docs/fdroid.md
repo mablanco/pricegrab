@@ -83,9 +83,9 @@ Repo: https://github.com/mablanco/pricegrab.git
 Binaries: https://github.com/mablanco/pricegrab/releases/download/v%v/app-release.apk
 
 Builds:
-  - versionName: 0.1.16
-    versionCode: 17
-    commit: f2d52a83883cf20bac06ea744103484d8e27e838
+  - versionName: 0.1.17
+    versionCode: 18
+    commit: 5138afef5fd6e0bbdc9aabca809b6a244b14af30
     subdir: android/app
     gradle:
       - yes
@@ -94,8 +94,8 @@ AllowedAPKSigningKeys: 70a9709ce5a4829668d9d50411b959bb90ad2e19d02e2069ad0ff3528
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.16
-CurrentVersionCode: 17
+CurrentVersion: 0.1.17
+CurrentVersionCode: 18
 ```
 
 **Why these fields.**
@@ -446,6 +446,15 @@ What it took to get to the current state, in chronological order:
     #89 makes the status bar icons follow the in-app theme. This PR AS
     bumps to `0.1.16` / `versionCode` 17 and en/es changelogs for code 17.
     No icon regen, no new persisted state. Same signing key, same Mode B
+    contract. Outcome: tagged 2026-12-12 and verified (versionCode 17,
+    same signing certificate, Italian strings in the APK). F-Droid pickup
+    pending as of 2026-12-12.
+21. **Upstream playbook sync for v0.1.17** (2026-12-12): feature 012, US
+    customary units (oz, lb, fl oz, gal, in, ft; #93) and a unit selector
+    that grows with large font sizes (#94). This PR AX bumps to `0.1.17` /
+    `versionCode` 18, adds en/es/it changelogs for code 18 and mentions the
+    US units in the en/es/it descriptions. No icon regen, no new persisted
+    state (units are saved by enum name). Same signing key, same Mode B
     contract.
 
 The byte-for-byte reproducibility verification for the **first**

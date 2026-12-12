@@ -1,0 +1,4 @@
+Unità USA:
+• Nuove unità: once (oz), libbre (lb), once liquide USA (fl oz), galloni USA (gal), pollici (in) e piedi (ft). Si possono mescolare con le unità metriche dello stesso tipo: 1 kg contro 2 lb funziona senza problemi.
+• Il risparmio segue l'offerta vincente: per lb, per gal o per ft se vince un'unità USA, altrimenti per kg, per L o per m.
+• Con caratteri grandi il selettore dell'unità si allarga, così codici come "fl oz" non vengono più tagliati.

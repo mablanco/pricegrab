@@ -4,7 +4,7 @@ Type the price, quantity and unit of each offer and the app instantly tells you 
 
 <b>Up to six offers, any unit</b>
 • Compare from two up to six offers (A–F). Add one with a tap, remove any of them with its ✕.
-• Weight (g, kg), volume (ml, L), length (cm, m) and pieces. Mix units freely: 500 g against 1 kg just works.
+• Weight (g, kg, oz, lb), volume (ml, L, fl oz, gal), length (cm, m, in, ft) and pieces. Mix units freely: 500 g against 1 kg, or 1 kg against 2 lb, just works.
 • Savings shown in money and as a percentage, with your currency symbol (taken from your region, or set your own).
 • Reset clears everything in one tap, and Undo brings it back.
 
