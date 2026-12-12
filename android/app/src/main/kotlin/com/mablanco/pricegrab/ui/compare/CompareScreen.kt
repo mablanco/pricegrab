@@ -280,7 +280,7 @@ private fun CompareContent(
         ResultRegion(
             outcome = state.outcome,
             incompatibleUnits = state.incompatibleUnits,
-            dimension = resultDimension(state),
+            displayUnit = resultDisplayUnit(state),
         )
     }
 }

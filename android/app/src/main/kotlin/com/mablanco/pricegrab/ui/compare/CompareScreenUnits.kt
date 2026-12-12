@@ -104,6 +104,12 @@ internal fun QuantityUnit.codeRes(): Int = when (this) {
     QuantityUnit.Litre -> R.string.unit_code_L
     QuantityUnit.Centimetre -> R.string.unit_code_cm
     QuantityUnit.Metre -> R.string.unit_code_m
+    QuantityUnit.Ounce -> R.string.unit_code_oz
+    QuantityUnit.Pound -> R.string.unit_code_lb
+    QuantityUnit.FluidOunce -> R.string.unit_code_fl_oz
+    QuantityUnit.Gallon -> R.string.unit_code_gal
+    QuantityUnit.Inch -> R.string.unit_code_in
+    QuantityUnit.Foot -> R.string.unit_code_ft
     QuantityUnit.Piece -> R.string.unit_code_pcs
 }
 
@@ -115,5 +121,11 @@ internal fun QuantityUnit.nameRes(): Int = when (this) {
     QuantityUnit.Litre -> R.string.unit_name_litre
     QuantityUnit.Centimetre -> R.string.unit_name_centimetre
     QuantityUnit.Metre -> R.string.unit_name_metre
+    QuantityUnit.Ounce -> R.string.unit_name_ounce
+    QuantityUnit.Pound -> R.string.unit_name_pound
+    QuantityUnit.FluidOunce -> R.string.unit_name_fluid_ounce
+    QuantityUnit.Gallon -> R.string.unit_name_gallon
+    QuantityUnit.Inch -> R.string.unit_name_inch
+    QuantityUnit.Foot -> R.string.unit_name_foot
     QuantityUnit.Piece -> R.string.unit_name_piece
 }

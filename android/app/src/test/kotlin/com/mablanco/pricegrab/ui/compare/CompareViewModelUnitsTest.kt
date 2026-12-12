@@ -158,6 +158,81 @@ class CompareViewModelUnitsTest {
         assertTrue(restored.outcome is ComparisonOutcome.Winner)
     }
 
+    // ---- Feature 012: US customary units --------------------------------------
+
+    @Test
+    fun readyWhenOuncesVsPounds() {
+        val viewModel = CompareViewModel(SavedStateHandle())
+            .withOffers("3.49" to "16" to QuantityUnit.Ounce, "5.98" to "2" to QuantityUnit.Pound)
+
+        val state = viewModel.state.value
+        assertFalse(state.incompatibleUnits)
+        assertEquals(1, (state.outcome as ComparisonOutcome.Winner).slotIndex)
+    }
+
+    @Test
+    fun readyWhenKilogramVsPounds() {
+        val viewModel = CompareViewModel(SavedStateHandle())
+            .withOffers("10" to "1" to QuantityUnit.Kilogram, "8" to "2" to QuantityUnit.Pound)
+
+        val state = viewModel.state.value
+        assertFalse(state.incompatibleUnits)
+        assertEquals(1, (state.outcome as ComparisonOutcome.Winner).slotIndex)
+    }
+
+    @Test
+    fun incompatibleUnitsWhenUsUnitsMixMeasureKinds() {
+        listOf(
+            QuantityUnit.Ounce to QuantityUnit.FluidOunce,
+            QuantityUnit.Pound to QuantityUnit.Litre,
+            QuantityUnit.Foot to QuantityUnit.Kilogram,
+            QuantityUnit.Gallon to QuantityUnit.Piece,
+        ).forEach { (a, b) ->
+            val viewModel = CompareViewModel(SavedStateHandle())
+                .withOffers("1" to "1" to a, "2" to "1" to b)
+
+            val state = viewModel.state.value
+            assertTrue("$a vs $b", state.incompatibleUnits)
+            assertNull("$a vs $b", state.outcome)
+        }
+    }
+
+    @Test
+    fun resetReturnsUsUnitsToGramAndUndoRestoresThem() {
+        val viewModel = CompareViewModel(SavedStateHandle())
+            .withOffers("3.99" to "1" to QuantityUnit.Gallon, "2.29" to "64" to QuantityUnit.FluidOunce)
+
+        viewModel.resetComparison()
+        assertEquals(QuantityUnit.Gram, viewModel.state.value.offers[0].quantityUnit)
+        assertEquals(QuantityUnit.Gram, viewModel.state.value.offers[1].quantityUnit)
+
+        viewModel.undo()
+        assertEquals(QuantityUnit.Gallon, viewModel.state.value.offers[0].quantityUnit)
+        assertEquals(QuantityUnit.FluidOunce, viewModel.state.value.offers[1].quantityUnit)
+    }
+
+    @Test
+    fun savedUsUnitIsRestoredAfterProcessDeath() {
+        val handle = SavedStateHandle()
+        CompareViewModel(handle)
+            .withOffers("3.99" to "1" to QuantityUnit.Gallon, "2.29" to "64" to QuantityUnit.FluidOunce)
+
+        val restored = CompareViewModel(handle).state.value
+        assertEquals(QuantityUnit.Gallon, restored.offers[0].quantityUnit)
+        assertEquals(QuantityUnit.FluidOunce, restored.offers[1].quantityUnit)
+        assertTrue(restored.outcome is ComparisonOutcome.Winner)
+    }
+
+    private fun CompareViewModel.withOffers(
+        vararg offers: Pair<Pair<String, String>, QuantityUnit>,
+    ): CompareViewModel = apply {
+        offers.forEachIndexed { index, (priceAndQuantity, unit) ->
+            onPriceChange(index, priceAndQuantity.first)
+            onQuantityChange(index, priceAndQuantity.second)
+            onUnitChange(index, unit)
+        }
+    }
+
     /** Issue #56: 5 m @ 49 vs 250 cm @ 22 → B wins (8.80/m vs 9.80/m). */
     private fun CompareViewModel.withLengthExample(): CompareViewModel = apply {
         onPriceChange(0, "49")

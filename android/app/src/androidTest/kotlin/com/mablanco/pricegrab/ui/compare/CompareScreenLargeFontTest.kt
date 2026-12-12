@@ -164,6 +164,43 @@ class CompareScreenLargeFontTest {
     }
 
     @Test
+    fun widestUsUnitCodeStaysVisibleAtTwoHundredPercentFontScale() {
+        composeRule.setContent {
+            val largeFontDensity = Density(
+                density = LocalDensity.current.density,
+                fontScale = LARGE_FONT_SCALE,
+            )
+            CompositionLocalProvider(LocalDensity provides largeFontDensity) {
+                PriceGrabTheme {
+                    CompareScreen(
+                        state = CompareUiState(
+                            offers = listOf(
+                                OfferSlotState(quantityUnit = QuantityUnit.FluidOunce),
+                                OfferSlotState(quantityUnit = QuantityUnit.Gallon),
+                            ),
+                        ),
+                        onPriceChange = { _, _ -> },
+                        onQuantityChange = { _, _ -> },
+                        onUnitChange = { _, _ -> },
+                        onAddOffer = {},
+                        onRemoveOffer = {},
+                        onResetClick = {},
+                        onUndoClick = {},
+                        onUndoDismissed = {},
+                    )
+                }
+            }
+        }
+
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        assertTagVisible("${TEST_TAG_OFFER_A}_unit")
+        composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit")
+            .assert(hasText(ctx.getString(R.string.unit_code_fl_oz)))
+        assertAdaptiveTwoRow(TEST_TAG_OFFER_A)
+        assertAdaptiveTwoRow(TEST_TAG_OFFER_B)
+    }
+
+    @Test
     fun sixOffersStayReachableAtTwoHundredPercentFontScale() {
         composeRule.setContent {
             val largeFontDensity = Density(

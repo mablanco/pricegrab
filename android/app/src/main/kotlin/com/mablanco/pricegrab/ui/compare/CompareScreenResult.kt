@@ -29,7 +29,7 @@ import com.mablanco.pricegrab.R
 import com.mablanco.pricegrab.core.model.ComparisonOutcome
 import com.mablanco.pricegrab.core.format.MoneyAffixes
 import com.mablanco.pricegrab.core.format.MoneyFormatter
-import com.mablanco.pricegrab.core.model.Dimension
+import com.mablanco.pricegrab.core.model.DisplayUnit
 import com.mablanco.pricegrab.ui.theme.spacing
 import java.util.Locale
 
@@ -37,10 +37,10 @@ import java.util.Locale
 internal fun ResultRegion(
     outcome: ComparisonOutcome?,
     incompatibleUnits: Boolean,
-    dimension: Dimension?,
+    displayUnit: DisplayUnit?,
 ) {
     val locale = LocalLocale.current.platformLocale
-    val copy = resultRegionCopy(outcome, incompatibleUnits, dimension, locale)
+    val copy = resultRegionCopy(outcome, incompatibleUnits, displayUnit, locale)
 
     Column(
         modifier = Modifier
@@ -72,15 +72,15 @@ private data class ResultRegionCopy(
 private fun resultRegionCopy(
     outcome: ComparisonOutcome?,
     incompatibleUnits: Boolean,
-    dimension: Dimension?,
+    displayUnit: DisplayUnit?,
     locale: Locale,
 ): ResultRegionCopy {
     val placeholder = stringResource(R.string.result_placeholder)
     val incompatibleMessage = stringResource(R.string.error_incompatible_units)
     val headline = outcome?.let { outcomeHeadline(it) }
     val currency = MoneyFormatter.affixes(LocalCurrencySymbol.current, locale)
-    val savings = ResultPresenter.present(outcome, dimension, locale)
-    val savingsLine = absoluteSavingsLine(outcome, savings, dimension, currency)
+    val savings = ResultPresenter.present(outcome, displayUnit, locale)
+    val savingsLine = absoluteSavingsLine(outcome, savings, displayUnit, currency)
     // Absolute and percent must appear together for a displayable winner
     // (contracts/result-savings-display.md); never leave a half-rich hero.
     val percentLine = percentSavingsLine(savingsLine, savings)
@@ -105,13 +105,13 @@ private fun resultRegionCopy(
 private fun absoluteSavingsLine(
     outcome: ComparisonOutcome?,
     savings: SavingsPresentation?,
-    dimension: Dimension?,
+    displayUnit: DisplayUnit?,
     currency: MoneyAffixes,
 ): String? {
     if (savings == null || outcome !is ComparisonOutcome.Winner) return null
     return formatSavingsLine(
         perUnitDelta = MoneyFormatter.wrap(savings.perUnitDelta, currency),
-        dimension = dimension,
+        displayUnit = displayUnit,
         versusOfferTitle = offerTitle(outcome.secondSlotIndex),
     )
 }
@@ -186,15 +186,18 @@ private fun outcomeHeadline(outcome: ComparisonOutcome): String = when (outcome)
 @Composable
 private fun formatSavingsLine(
     perUnitDelta: String,
-    dimension: Dimension?,
+    displayUnit: DisplayUnit?,
     versusOfferTitle: String,
 ): String? {
-    if (dimension == null) return null
-    @StringRes val templateRes = when (dimension) {
-        Dimension.Mass -> R.string.result_savings_per_kg
-        Dimension.Volume -> R.string.result_savings_per_L
-        Dimension.Length -> R.string.result_savings_per_m
-        Dimension.Count -> R.string.result_savings_per_piece
+    if (displayUnit == null) return null
+    @StringRes val templateRes = when (displayUnit) {
+        DisplayUnit.Kilogram -> R.string.result_savings_per_kg
+        DisplayUnit.Litre -> R.string.result_savings_per_L
+        DisplayUnit.Metre -> R.string.result_savings_per_m
+        DisplayUnit.Piece -> R.string.result_savings_per_piece
+        DisplayUnit.Pound -> R.string.result_savings_per_lb
+        DisplayUnit.Gallon -> R.string.result_savings_per_gal
+        DisplayUnit.Foot -> R.string.result_savings_per_ft
     }
     return stringResource(templateRes, perUnitDelta, versusOfferTitle)
 }
@@ -277,11 +280,7 @@ internal fun offerTitle(index: Int): String = stringResource(R.string.offer_titl
 
 internal fun offerTestTag(index: Int): String = "offer${offerLetter(index)}"
 
-internal fun resultDimension(state: CompareUiState): Dimension? =
-    when (val outcome = state.outcome) {
-        is ComparisonOutcome.Winner ->
-            state.offers.getOrNull(outcome.slotIndex)?.quantityUnit?.dimension
-        ComparisonOutcome.Tie ->
-            state.offers.firstOrNull()?.quantityUnit?.dimension
-        null -> null
-    }
+/** Savings are shown in the winning offer's unit system (per lb when a pound offer wins). */
+internal fun resultDisplayUnit(state: CompareUiState): DisplayUnit? =
+    (state.outcome as? ComparisonOutcome.Winner)
+        ?.let { state.offers.getOrNull(it.slotIndex)?.quantityUnit?.displayUnit }

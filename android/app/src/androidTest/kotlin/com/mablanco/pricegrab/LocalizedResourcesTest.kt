@@ -31,9 +31,19 @@ class LocalizedResourcesTest {
         assertEquals("Add offer", addOfferIn(Locale.forLanguageTag("de-DE")))
     }
 
-    private fun addOfferIn(locale: Locale): String {
+    @Test
+    fun usUnitCodesAreLocalized() {
+        assertEquals("pie", stringIn(Locale.forLanguageTag("es-ES"), R.string.unit_code_ft))
+        assertEquals("ft", stringIn(Locale.forLanguageTag("it-IT"), R.string.unit_code_ft))
+        assertEquals("onzas líquidas", stringIn(Locale.forLanguageTag("es-ES"), R.string.unit_name_fluid_ounce))
+        assertEquals("once liquide", stringIn(Locale.forLanguageTag("it-IT"), R.string.unit_name_fluid_ounce))
+    }
+
+    private fun addOfferIn(locale: Locale): String = stringIn(locale, R.string.add_offer)
+
+    private fun stringIn(locale: Locale, resId: Int): String {
         val target = InstrumentationRegistry.getInstrumentation().targetContext
         val config = Configuration(target.resources.configuration).apply { setLocale(locale) }
-        return target.createConfigurationContext(config).getString(R.string.add_offer)
+        return target.createConfigurationContext(config).getString(resId)
     }
 }

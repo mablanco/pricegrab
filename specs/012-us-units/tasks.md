@@ -58,7 +58,7 @@ branches, so T008–T010 land in one commit with T015–T019.
 `CompareViewModel` and `CompareViewModelKeys` stay untouched (research §1).
 If a change there seems necessary, stop and re-check the plan.
 
-- [ ] T004 [P] Write failing JVM tests in `test/core/model/QuantityUnitTest.kt`:
+- [x] T004 [P] Write failing JVM tests in `test/core/model/QuantityUnitTest.kt`:
       each new unit's `dimension`, exact `toBaseMultiplier` and
       `displayUnit` (data-model table); `entries` names in the FR-001
       order; `DEFAULT == Gram`; 16 oz = 1 lb, 128 fl oz = 1 gal,
@@ -66,24 +66,24 @@ If a change there seems necessary, stop and re-check the plan.
       `displayUnit` is in the same dimension. Replace the
       `Dimension.Length.displayUnitScale` assertion with
       `DisplayUnit.Metre.perBaseUnit == 100`.
-- [ ] T005 [P] Write failing JVM tests in `test/core/model/OfferTest.kt`:
+- [x] T005 [P] Write failing JVM tests in `test/core/model/OfferTest.kt`:
       `5.98 / 2 lb` and `5.98 / 32 oz` have equal `quantityInBaseUnits`
       and `unitPrice`; `1 gal` = `128 fl oz`; `1 ft` = `12 in`.
-- [ ] T006 [P] Write failing JVM tests for `DisplayUnit` factors
+- [x] T006 [P] Write failing JVM tests for `DisplayUnit` factors
       (Kilogram 1000, Litre 1000, Metre 100, Piece 1, Pound 453.59237,
       Gallon 3785.411784, Foot 30.48) in
       `test/core/model/QuantityUnitTest.kt` (or a new
       `DisplayUnitTest.kt`).
-- [ ] T007 [P] Migrate `test/ui/compare/ResultPresenterTest.kt` to the
+- [x] T007 [P] Migrate `test/ui/compare/ResultPresenterTest.kt` to the
       `DisplayUnit` parameter (existing cases keep their expected strings)
       and add: Pound scale (delta per g × 453.59237), Gallon, Foot, and the
       16 oz @ 3.49 vs 2 lb @ 5.98 delta rendering as `"0.5"`.
-- [ ] T008 Add `main/core/model/DisplayUnit.kt` (enum with
+- [x] T008 Add `main/core/model/DisplayUnit.kt` (enum with
       `perBaseUnit`, data-model table).
-- [ ] T009 Add `Ounce, Pound, FluidOunce, Gallon, Inch, Foot` between
+- [x] T009 Add `Ounce, Pound, FluidOunce, Gallon, Inch, Foot` between
       `Metre` and `Piece` in `main/core/model/QuantityUnit.kt`; extend
       `dimension` and `toBaseMultiplier`; add `displayUnit`.
-- [ ] T010 Remove `displayUnitScale` from `main/core/model/Dimension.kt`;
+- [x] T010 Remove `displayUnitScale` from `main/core/model/Dimension.kt`;
       change `ResultPresenter.present` in
       `main/ui/compare/ResultPresenter.kt` to take `displayUnit:
       DisplayUnit?` and scale by `perBaseUnit`; update its KDoc.
@@ -103,16 +103,18 @@ ft.
 
 ### Tests for User Story 1 (write first, must fail)
 
-- [ ] T011 [P] [US1] Add comparator cases in
+- [x] T011 [P] [US1] Add comparator cases in
       `test/core/calc/PriceComparatorTest.kt`: oz vs lb (B wins, percent
       ≈ 14.33), gal vs fl oz (A wins, ≈ 12.88), ft vs in (B wins, ≈ 6.67),
       16 oz @ 3 vs 1 lb @ 3 tie, three US mass offers.
-- [ ] T012 [P] [US1] Add ViewModel cases in
+- [x] T012 [P] [US1] Add ViewModel cases in
       `test/ui/compare/CompareViewModelUnitsTest.kt`: oz vs lb produces an
       outcome; Reset returns US units to `Gram`; Undo restores them.
-- [ ] T013 [P] [US1] Add a saved-state restore case for `FluidOunce` in
+- [x] T013 [P] [US1] Add a saved-state restore case for `FluidOunce` in
       `test/ui/compare/CompareViewModelSavedStateHardeningTest.kt`.
-- [ ] T014 [P] [US1] Add instrumented cases in
+      *(Landed in `CompareViewModelUnitsTest.kt`, next to the 009 length
+      restore case.)*
+- [x] T014 [P] [US1] Add instrumented cases in
       `androidTest/ui/compare/CompareScreenUnitsTest.kt`: selector lists the
       FR-001 order (scroll to reach `pcs`) and defaults to g; the oz vs lb,
       gal vs fl oz and ft vs in scenarios show "per lb", "per gal" and
@@ -120,20 +122,20 @@ ft.
 
 ### Implementation for User Story 1
 
-- [ ] T015 [P] [US1] Add EN strings in `res/values/strings.xml`: six
+- [x] T015 [P] [US1] Add EN strings in `res/values/strings.xml`: six
       `unit_code_*`, six `unit_name_*` and `result_savings_per_lb` /
       `_gal` / `_ft` (contract tables).
-- [ ] T016 [P] [US1] Add ES strings in `res/values-es/strings.xml`
+- [x] T016 [P] [US1] Add ES strings in `res/values-es/strings.xml`
       (`pulg`, `pie`, "por pie").
-- [ ] T017 [P] [US1] Add IT strings in `res/values-it/strings.xml`.
-- [ ] T018 [US1] Add the six branches to `codeRes()` and `nameRes()` in
+- [x] T017 [P] [US1] Add IT strings in `res/values-it/strings.xml`.
+- [x] T018 [US1] Add the six branches to `codeRes()` and `nameRes()` in
       `main/ui/compare/CompareScreenUnits.kt`.
-- [ ] T019 [US1] In `main/ui/compare/CompareScreenResult.kt`: replace
+- [x] T019 [US1] In `main/ui/compare/CompareScreenResult.kt`: replace
       `resultDimension` with `resultDisplayUnit` (the winner's
       `quantityUnit.displayUnit`, `null` otherwise); pick the savings
       template with an exhaustive `when` over `DisplayUnit`; pass it
       through `main/ui/compare/CompareScreen.kt`.
-- [ ] T020 [US1] Run `./gradlew :app:testDebugUnitTest` (from `android/`):
+- [x] T020 [US1] Run `./gradlew :app:testDebugUnitTest` (from `android/`):
       T004–T007, T011–T013 green; then the instrumented T014.
 
 **Checkpoint**: US1 independently testable — the three US scenarios work
@@ -151,17 +153,17 @@ winner; mixed kinds stay blocked.
 
 ### Tests for User Story 2 (write first, must fail)
 
-- [ ] T021 [P] [US2] Add comparator cases in
+- [x] T021 [P] [US2] Add comparator cases in
       `test/core/calc/PriceComparatorTest.kt`: 10 / 1 kg vs 8 / 2 lb (B
       wins) and 4 / 1 kg vs 8 / 2 lb (A wins).
-- [ ] T022 [P] [US2] Add presenter / result cases: the kg vs lb outcomes
+- [x] T022 [P] [US2] Add presenter / result cases: the kg vs lb outcomes
       render "0.535924" with `DisplayUnit.Pound` and "4.81849" with
       `DisplayUnit.Kilogram` (`test/ui/compare/ResultPresenterTest.kt`).
-- [ ] T023 [P] [US2] Add ViewModel cases in
+- [x] T023 [P] [US2] Add ViewModel cases in
       `test/ui/compare/CompareViewModelUnitsTest.kt`: oz vs fl oz, lb vs L,
       ft vs kg, gal vs pcs → `incompatibleUnits == true`, `outcome ==
       null`; kg vs lb → outcome.
-- [ ] T024 [P] [US2] Add instrumented cases: kg vs lb shows "per lb", then
+- [x] T024 [P] [US2] Add instrumented cases: kg vs lb shows "per lb", then
       after changing Offer A's price to 4 shows "per kg"
       (`androidTest/ui/compare/CompareScreenUnitsTest.kt`); lb vs L shows
       the unchanged incompatible message
@@ -169,7 +171,7 @@ winner; mixed kinds stay blocked.
 
 ### Implementation for User Story 2
 
-- [ ] T025 [US2] No production change expected beyond T019 (the gate is
+- [x] T025 [US2] No production change expected beyond T019 (the gate is
       generic and the display unit already follows the winner). If T021–
       T024 fail, fix in `CompareScreenResult.kt` only.
 
@@ -184,21 +186,21 @@ fits at 200%.
 
 ### Tests for User Story 3
 
-- [ ] T026 [P] [US3] Add a case in
+- [x] T026 [P] [US3] Add a case in
       `androidTest/ui/compare/CompareScreenAccessibilityTest.kt`: the `fl oz`
       and `ft` options expose "fluid ounces" / "feet"; the oz vs lb result
       live region contains "per lb".
-- [ ] T027 [P] [US3] Add a 200% font case in
+- [x] T027 [P] [US3] Add a 200% font case in
       `androidTest/ui/compare/CompareScreenLargeFontTest.kt` (or
       `CompareScreenCompactRowTest.kt`): an offer set to `fl oz` shows the
       full code without clipping and keeps the feature 006 layout.
-- [ ] T028 [P] [US3] Extend `androidTest/LocalizedResourcesTest.kt`:
+- [x] T028 [P] [US3] Extend `androidTest/LocalizedResourcesTest.kt`:
       `unit_code_ft` is "pie" in es-ES and "ft" in it-IT;
       `unit_name_fluid_ounce` is "onzas líquidas" / "once liquide".
 
 ### Implementation for User Story 3
 
-- [ ] T029 [US3] If T027 fails, widen `UNIT_SELECTOR_WIDTH` in
+- [x] T029 [US3] *(Not needed: `UNIT_SELECTOR_WIDTH` unchanged.)* If T027 fails, widen `UNIT_SELECTOR_WIDTH` in
       `main/ui/compare/CompareScreenUnits.kt` only as far as needed and
       rerun the compact-row and layout tests (research §6).
 
@@ -208,7 +210,7 @@ fits at 200%.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T030 Run the full gate from `android/`: `./gradlew lint detekt
+- [x] T030 Run the full gate from `android/`: `./gradlew lint detekt
       testDebugUnitTest jacocoTestReport` plus
       `connectedDebugAndroidTest`; JaCoCo core threshold must hold.
 - [ ] T031 Manual [quickstart.md](./quickstart.md) on Marco's device (en,

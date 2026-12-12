@@ -28,6 +28,9 @@
     <string name="result_savings_per_L">Ahorras %1$s por L frente a %2$s</string>
     <string name="result_savings_per_m">Ahorras %1$s por m frente a %2$s</string>
     <string name="result_savings_per_piece">Ahorras %1$s por unidad frente a %2$s</string>
+    <string name="result_savings_per_lb">Ahorras %1$s por lb frente a %2$s</string>
+    <string name="result_savings_per_gal">Ahorras %1$s por gal frente a %2$s</string>
+    <string name="result_savings_per_ft">Ahorras %1$s por pie frente a %2$s</string>
     <string name="result_savings_percent">%1$s%% menos</string>
 
     <string name="error_incompatible_units">Ambas ofertas deben usar el mismo tipo de medida (peso, volumen, longitud o unidades).</string>
@@ -38,6 +41,12 @@
     <string name="unit_code_L">l</string>
     <string name="unit_code_cm">cm</string>
     <string name="unit_code_m">m</string>
+    <string name="unit_code_oz">oz</string>
+    <string name="unit_code_lb">lb</string>
+    <string name="unit_code_fl_oz">fl oz</string>
+    <string name="unit_code_gal">gal</string>
+    <string name="unit_code_in">pulg</string>
+    <string name="unit_code_ft">pie</string>
     <string name="unit_code_pcs">uds</string>
     <string name="unit_name_gram">gramos</string>
     <string name="unit_name_kilogram">kilogramos</string>
@@ -45,6 +54,12 @@
     <string name="unit_name_litre">litros</string>
     <string name="unit_name_centimetre">centímetros</string>
     <string name="unit_name_metre">metros</string>
+    <string name="unit_name_ounce">onzas</string>
+    <string name="unit_name_pound">libras</string>
+    <string name="unit_name_fluid_ounce">onzas líquidas</string>
+    <string name="unit_name_gallon">galones</string>
+    <string name="unit_name_inch">pulgadas</string>
+    <string name="unit_name_foot">pies</string>
     <string name="unit_name_piece">unidades</string>
 
     <string name="reset_action">Reiniciar</string>

@@ -76,4 +76,26 @@ class OfferTest {
             Offer(price = BigDecimal("1"), quantity = BigDecimal("-1"))
         }
     }
+
+    @Test
+    fun `pounds and ounces normalize to the same base quantity`() {
+        val inPounds = Offer(BigDecimal("5.98"), BigDecimal("2"), QuantityUnit.Pound)
+        val inOunces = Offer(BigDecimal("5.98"), BigDecimal("32"), QuantityUnit.Ounce)
+        assertEquals(0, inPounds.quantityInBaseUnits.compareTo(inOunces.quantityInBaseUnits))
+        assertEquals(0, inPounds.unitPrice.compareTo(inOunces.unitPrice))
+    }
+
+    @Test
+    fun `gallon and fluid ounces normalize to the same base quantity`() {
+        val inGallons = Offer(BigDecimal("3.99"), BigDecimal("1"), QuantityUnit.Gallon)
+        val inFluidOunces = Offer(BigDecimal("3.99"), BigDecimal("128"), QuantityUnit.FluidOunce)
+        assertEquals(0, inGallons.unitPrice.compareTo(inFluidOunces.unitPrice))
+    }
+
+    @Test
+    fun `foot and inches normalize to the same base quantity`() {
+        val inFeet = Offer(BigDecimal("12"), BigDecimal("8"), QuantityUnit.Foot)
+        val inInches = Offer(BigDecimal("12"), BigDecimal("96"), QuantityUnit.Inch)
+        assertEquals(0, inFeet.unitPrice.compareTo(inInches.unitPrice))
+    }
 }
