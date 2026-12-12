@@ -604,6 +604,15 @@ drop the old "full dynamic colour" claim. Five new phone screenshots each
 for en-US, es-ES and the new it-IT, replacing the v0.1.0 set. First
 it-IT listing texts (title, short and full description).
 
+### PR AU — `012-us-units` *(feature 012 — planning only)*
+
+Spec + plan + research + data-model + contracts + quickstart + tasks for US
+customary units (oz, lb, fl oz, gal, in, ft), requested in
+[#75](https://github.com/mablanco/pricegrab/issues/75). Savings follow the
+winning offer's unit system (per lb / gal / ft vs per kg / L / m). No
+Android source. Cadence: PR AU → PR AV → PR AW (release cut, target
+**0.1.17**). See [`specs/012-us-units/`](../../specs/012-us-units/).
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo

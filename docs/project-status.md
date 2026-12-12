@@ -10,7 +10,7 @@
 |-------|--------|
 | App version | **0.1.16** (`versionCode` **17**) |
 | Latest tag / Release | Tag **`v0.1.16`** after merge of release-prep + tag from `main` (previous: [`v0.1.15`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.15)) |
-| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/011-more-offers` (shipped in 0.1.15; pick next via backlog) |
+| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/012-us-units` (planning, PR AU) |
 | Distribution | **F-Droid Mode B** + **GitHub Releases**; **not** on Google Play |
 | F-Droid package | https://f-droid.org/packages/com.mablanco.pricegrab/ — **suggested 0.1.13** as of 2026-12-11, 0.1.14 and 0.1.15 not picked up yet (also lists 0.1.12 / 0.1.11; first publish was **v0.1.5**) |
 | Owner | Marco Antonio Blanco — chat in Spanish; engineering artifacts in English |
@@ -70,8 +70,9 @@ Global PR letter ledger lives in `specs/001-unit-price-comparison/tasks.md`.
 | hardening | — | #60, #62 | AG → v0.1.12 |
 | toolchain | — | #69 | AH → v0.1.13 |
 | 0.1.16 hotfixes | — | AQ (Italian), AR (status bar) | AS → v0.1.16 |
+| 012 | AU | AV | AW → v0.1.17 |
 
-Next free letter after **AT**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
+Next free letter after **AW** (AV and AW reserved for 012). Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
 
 **Version policy cue for agents**: When a later feature would warrant a
 **MINOR** bump (0.2.0+), **prompt Marco** before choosing the version —
@@ -117,7 +118,8 @@ Captured from `specs/*/spec.md` and `research.md` Out of Scope / deferred notes.
 ### Comparison & units
 - **4+ offers** — hard cap is 3; more needs list chrome / scroll redesign (`005`).
 - **Density conversion (g↔ml)** — never guess; keep incompatible-units error (`004`/`005`).
-- **US / custom units** (oz, fl oz, lb, …) — later i18n/units feature (`004`).
+- **US units** (oz, lb, fl oz, gal, in, ft) — feature 012, issue #75.
+- **Area and material-volume units** (sq ft, cu ft, cu yd, m², m³) — new measure kind; second half of issue #75 (`012` Out of Scope).
 - **Currency symbol / FX** — bare decimals only (`001`/`004`).
 - **“How many will you buy?” N-input** — purchase-qty framing deferred (`001`).
 - **Remember last selected unit** — only if Marco asks (`004`).
