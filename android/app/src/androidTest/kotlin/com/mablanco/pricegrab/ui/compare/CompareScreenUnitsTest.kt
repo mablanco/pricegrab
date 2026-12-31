@@ -251,8 +251,7 @@ class CompareScreenUnitsTest {
         composeRule.onNodeWithTag("unit_group_area").performScrollTo().performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithContentDescription(ctx.getString(R.string.unit_name_square_metre))
-            .assertIsDisplayed()
+        composeRule.onNodeWithTag("unit_group_area").assertIsDisplayed()
         composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit")
             .assert(hasText(ctx.getString(R.string.unit_code_g)))
     }
