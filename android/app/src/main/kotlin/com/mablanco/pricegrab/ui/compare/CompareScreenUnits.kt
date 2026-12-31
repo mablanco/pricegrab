@@ -24,12 +24,14 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mablanco.pricegrab.R
+import com.mablanco.pricegrab.core.model.Dimension
 import com.mablanco.pricegrab.core.model.QuantityUnit
 
 // Room for three-letter codes (uds) plus trailing chevron with inset padding.
@@ -87,27 +89,49 @@ internal fun QuantityUnitSelector(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
-            QuantityUnit.entries.forEach { unit ->
-                val unitLabel = stringResource(unit.nameRes())
-                DropdownMenuItem(
-                    text = { Text(stringResource(unit.codeRes())) },
-                    onClick = {
+            QuantityUnit.entries.groupBy { it.dimension }.forEach { (dimension, units) ->
+                UnitGroupHeader(dimension)
+                units.forEach { unit ->
+                    UnitMenuItem(unit) {
                         onUnitSelected(unit)
                         expanded = false
-                    },
-                    modifier = Modifier.semantics {
-                        contentDescription = unitLabel
-                    },
-                    contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,
-                )
+                    }
+                }
             }
         }
     }
 }
 
+@Composable
+private fun UnitGroupHeader(dimension: Dimension) {
+    Text(
+        text = stringResource(dimension.groupRes()),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+            .padding(ExposedDropdownMenuDefaults.ItemContentPadding)
+            .padding(top = 8.dp, bottom = 4.dp)
+            .testTag("unit_group_${dimension.name.lowercase()}")
+            .semantics { heading() },
+    )
+}
+
+@Composable
+private fun UnitMenuItem(unit: QuantityUnit, onClick: () -> Unit) {
+    val unitLabel = stringResource(unit.nameRes())
+    DropdownMenuItem(
+        text = { Text(stringResource(unit.codeRes())) },
+        onClick = onClick,
+        modifier = Modifier.semantics {
+            contentDescription = unitLabel
+        },
+        contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,
+    )
+}
+
 /**
  * [UNIT_SELECTOR_WIDTH] at default font size; wider when large fonts would
- * otherwise clip the longest unit code (fl oz, pulg, uds). Every selector
+ * otherwise clip the longest unit code (fl oz, cu ft, pulg, uds). Every selector
  * gets the same width so the offer rows stay aligned.
  */
 @Composable
@@ -135,6 +159,12 @@ internal fun QuantityUnit.codeRes(): Int = when (this) {
     QuantityUnit.Gallon -> R.string.unit_code_gal
     QuantityUnit.Inch -> R.string.unit_code_in
     QuantityUnit.Foot -> R.string.unit_code_ft
+    QuantityUnit.SquareMetre -> R.string.unit_code_m2
+    QuantityUnit.SquareFoot -> R.string.unit_code_sq_ft
+    QuantityUnit.SquareYard -> R.string.unit_code_sq_yd
+    QuantityUnit.CubicMetre -> R.string.unit_code_m3
+    QuantityUnit.CubicFoot -> R.string.unit_code_cu_ft
+    QuantityUnit.CubicYard -> R.string.unit_code_cu_yd
     QuantityUnit.Piece -> R.string.unit_code_pcs
 }
 
@@ -152,5 +182,20 @@ internal fun QuantityUnit.nameRes(): Int = when (this) {
     QuantityUnit.Gallon -> R.string.unit_name_gallon
     QuantityUnit.Inch -> R.string.unit_name_inch
     QuantityUnit.Foot -> R.string.unit_name_foot
+    QuantityUnit.SquareMetre -> R.string.unit_name_square_metre
+    QuantityUnit.SquareFoot -> R.string.unit_name_square_foot
+    QuantityUnit.SquareYard -> R.string.unit_name_square_yard
+    QuantityUnit.CubicMetre -> R.string.unit_name_cubic_metre
+    QuantityUnit.CubicFoot -> R.string.unit_name_cubic_foot
+    QuantityUnit.CubicYard -> R.string.unit_name_cubic_yard
     QuantityUnit.Piece -> R.string.unit_name_piece
+}
+
+@StringRes
+private fun Dimension.groupRes(): Int = when (this) {
+    Dimension.Mass -> R.string.unit_group_mass
+    Dimension.Volume -> R.string.unit_group_volume
+    Dimension.Length -> R.string.unit_group_length
+    Dimension.Area -> R.string.unit_group_area
+    Dimension.Count -> R.string.unit_group_count
 }

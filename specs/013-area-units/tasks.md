@@ -28,62 +28,62 @@ Paths: `main/…`, `test/…`, `androidTest/…`, `res/…` as in
 `ResultPresenter`, `CompareViewModel` and `CompareViewModelKeys` stay
 untouched.
 
-- [ ] T004 [P] Failing tests in `test/core/model/QuantityUnitTest.kt`: new
+- [x] T004 [P] Failing tests in `test/core/model/QuantityUnitTest.kt`: new
       units' kind, exact factor and display unit; grouped `entries` order
       (contract); each kind contiguous and in `Dimension` order; 9 sq ft =
       1 sq yd, 27 cu ft = 1 cu yd, 1 m³ = 1000 L; extend the display-unit
       factor test to the six new values.
-- [ ] T005 [P] Failing tests in `test/core/model/OfferTest.kt`: 20 sq ft and
+- [x] T005 [P] Failing tests in `test/core/model/OfferTest.kt`: 20 sq ft and
       the equivalent m² give equal unit price; 1 m³ = 1000 L.
-- [ ] T006 Add `Area` between `Length` and `Count` in `main/core/model/Dimension.kt`.
-- [ ] T007 Add the six `DisplayUnit` values.
-- [ ] T008 Add the six `QuantityUnit` values and reorder `entries` into the
+- [x] T006 Add `Area` between `Length` and `Count` in `main/core/model/Dimension.kt`.
+- [x] T007 Add the six `DisplayUnit` values.
+- [x] T008 Add the six `QuantityUnit` values and reorder `entries` into the
       grouped order; extend `dimension`, `toBaseMultiplier`, `displayUnit`.
 
 ## Phase 3: US1 — area (P1) 🎯 MVP
 
-- [ ] T009 [P] [US1] Comparator cases (flooring, carpet, sq ft / sq yd tie)
+- [x] T009 [P] [US1] Comparator cases (flooring, carpet, sq ft / sq yd tie)
       in `test/core/calc/PriceComparatorTest.kt`.
-- [ ] T010 [P] [US1] Presenter scales for SquareMetre, SquareFoot,
+- [x] T010 [P] [US1] Presenter scales for SquareMetre, SquareFoot,
       SquareYard in `test/ui/compare/ResultPresenterTest.kt`.
-- [ ] T011 [P] [US1] ViewModel: area vs m / kg / L / pcs → incompatible;
+- [x] T011 [P] [US1] ViewModel: area vs m / kg / L / pcs → incompatible;
       reset / undo / restore with `SquareFoot`
       (`test/ui/compare/CompareViewModelUnitsTest.kt`).
-- [ ] T012 [P] [US1] Instrumented flooring scenario (per m²) and m² vs m
+- [x] T012 [P] [US1] Instrumented flooring scenario (per m²) and m² vs m
       with the updated message (`CompareScreenUnitsTest`,
       `CompareScreenIncompatibleUnitsTest`).
-- [ ] T013 [P] [US1] Strings en / es / it: area codes, names, savings
+- [x] T013 [P] [US1] Strings en / es / it: area codes, names, savings
       templates, updated `error_incompatible_units`.
-- [ ] T014 [US1] `codeRes` / `nameRes` branches and the six templates in
+- [x] T014 [US1] `codeRes` / `nameRes` branches and the six templates in
       `formatSavingsLine`.
 
 ## Phase 4: US2 — bulk volume (P1)
 
-- [ ] T015 [P] [US2] Comparator cases: mulch (L vs m³), concrete (cu yd vs
+- [x] T015 [P] [US2] Comparator cases: mulch (L vs m³), concrete (cu yd vs
       cu ft), cu ft / cu yd tie; presenter scales for the three volume
       display units.
-- [ ] T016 [P] [US2] Instrumented concrete scenario (per cu yd).
-- [ ] T017 [P] [US2] Strings en / es / it for m³, cu ft, cu yd.
+- [x] T016 [P] [US2] Instrumented concrete scenario (per cu yd).
+- [x] T017 [P] [US2] Strings en / es / it for m³, cu ft, cu yd.
 
 ## Phase 5: US3 — grouped menu (P2)
 
-- [ ] T018 [P] [US3] Instrumented: headers and units in the contract order
+- [x] T018 [P] [US3] Instrumented: headers and units in the contract order
       (positions in root); tapping a header leaves the menu open and the
       unit unchanged; headers carry `heading()` semantics
       (`CompareScreenUnitsTest`, `CompareScreenAccessibilityTest`).
-- [ ] T019 [P] [US3] Header strings en / es / it.
-- [ ] T020 [US3] Grouped menu in `main/ui/compare/CompareScreenUnits.kt`:
+- [x] T019 [P] [US3] Header strings en / es / it.
+- [x] T020 [US3] Grouped menu in `main/ui/compare/CompareScreenUnits.kt`:
       one non-clickable heading row per `Dimension` before its units.
-- [ ] T021 [P] [US3] `LocalizedResourcesTest`: es `pie²` and "Superficie",
+- [x] T021 [P] [US3] `LocalizedResourcesTest`: es `pie²` and "Superficie",
       it `ft³`.
-- [ ] T022 [P] [US3] 200% font: `cu ft` shown in full
+- [x] T022 [P] [US3] 200% font: `cu ft` shown in full
       (`CompareScreenLargeFontTest`).
-- [ ] T023 [US3] Update existing order assertions (012 menu-order test,
+- [x] T023 [US3] Update existing order assertions (012 menu-order test,
       `selectUnit` scroll helper if headers shift items).
 
 ## Phase 6: Russian (only if `values-ru` is in `main`)
 
-- [ ] T024 Add every new string (codes, names, headers, savings, updated
+- [ ] T024 *(skipped in PR BA: `values-ru` is not in `main` yet)* Add every new string (codes, names, headers, savings, updated
       message) to `res/values-ru/strings.xml`.
 
 ## Phase 7: Polish

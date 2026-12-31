@@ -5,29 +5,37 @@ import java.math.BigDecimal
 /**
  * One selectable unit per offer quantity field. Maps to a [Dimension] and
  * a base-unit multiplier for normalizing shopper-entered quantities.
- * Declaration order is the selector order.
+ * Declaration order is the selector order: grouped by [Dimension], in
+ * [Dimension] order.
  */
 enum class QuantityUnit {
     Gram,
     Kilogram,
-    Millilitre,
-    Litre,
-    Centimetre,
-    Metre,
     Ounce,
     Pound,
+    Millilitre,
+    Litre,
     FluidOunce,
     Gallon,
+    CubicMetre,
+    CubicFoot,
+    CubicYard,
+    Centimetre,
+    Metre,
     Inch,
     Foot,
+    SquareMetre,
+    SquareFoot,
+    SquareYard,
     Piece,
     ;
 
     val dimension: Dimension
         get() = when (this) {
             Gram, Kilogram, Ounce, Pound -> Dimension.Mass
-            Millilitre, Litre, FluidOunce, Gallon -> Dimension.Volume
+            Millilitre, Litre, FluidOunce, Gallon, CubicMetre, CubicFoot, CubicYard -> Dimension.Volume
             Centimetre, Metre, Inch, Foot -> Dimension.Length
+            SquareMetre, SquareFoot, SquareYard -> Dimension.Area
             Piece -> Dimension.Count
         }
 
@@ -47,6 +55,12 @@ enum class QuantityUnit {
             Gallon -> BigDecimal("3785.411784")
             Inch -> BigDecimal("2.54")
             Foot -> BigDecimal("30.48")
+            SquareMetre -> BigDecimal("10000")
+            SquareFoot -> BigDecimal("929.0304")
+            SquareYard -> BigDecimal("8361.2736")
+            CubicMetre -> BigDecimal("1000000")
+            CubicFoot -> BigDecimal("28316.846592")
+            CubicYard -> BigDecimal("764554.857984")
         }
 
     val displayUnit: DisplayUnit
@@ -57,6 +71,12 @@ enum class QuantityUnit {
             Ounce, Pound -> DisplayUnit.Pound
             FluidOunce, Gallon -> DisplayUnit.Gallon
             Inch, Foot -> DisplayUnit.Foot
+            SquareMetre -> DisplayUnit.SquareMetre
+            SquareFoot -> DisplayUnit.SquareFoot
+            SquareYard -> DisplayUnit.SquareYard
+            CubicMetre -> DisplayUnit.CubicMetre
+            CubicFoot -> DisplayUnit.CubicFoot
+            CubicYard -> DisplayUnit.CubicYard
             Piece -> DisplayUnit.Piece
         }
 

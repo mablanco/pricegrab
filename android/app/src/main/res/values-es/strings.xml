@@ -31,9 +31,15 @@
     <string name="result_savings_per_lb">Ahorras %1$s por lb frente a %2$s</string>
     <string name="result_savings_per_gal">Ahorras %1$s por gal frente a %2$s</string>
     <string name="result_savings_per_ft">Ahorras %1$s por pie frente a %2$s</string>
+    <string name="result_savings_per_m2">Ahorras %1$s por m² frente a %2$s</string>
+    <string name="result_savings_per_sq_ft">Ahorras %1$s por pie² frente a %2$s</string>
+    <string name="result_savings_per_sq_yd">Ahorras %1$s por yd² frente a %2$s</string>
+    <string name="result_savings_per_m3">Ahorras %1$s por m³ frente a %2$s</string>
+    <string name="result_savings_per_cu_ft">Ahorras %1$s por pie³ frente a %2$s</string>
+    <string name="result_savings_per_cu_yd">Ahorras %1$s por yd³ frente a %2$s</string>
     <string name="result_savings_percent">%1$s%% menos</string>
 
-    <string name="error_incompatible_units">Ambas ofertas deben usar el mismo tipo de medida (peso, volumen, longitud o unidades).</string>
+    <string name="error_incompatible_units">Ambas ofertas deben usar el mismo tipo de medida (peso, volumen, longitud, superficie o unidades).</string>
 
     <string name="unit_code_g">gr</string>
     <string name="unit_code_kg">kg</string>
@@ -47,6 +53,12 @@
     <string name="unit_code_gal">gal</string>
     <string name="unit_code_in">pulg</string>
     <string name="unit_code_ft">pie</string>
+    <string name="unit_code_m2">m²</string>
+    <string name="unit_code_sq_ft">pie²</string>
+    <string name="unit_code_sq_yd">yd²</string>
+    <string name="unit_code_m3">m³</string>
+    <string name="unit_code_cu_ft">pie³</string>
+    <string name="unit_code_cu_yd">yd³</string>
     <string name="unit_code_pcs">uds</string>
     <string name="unit_name_gram">gramos</string>
     <string name="unit_name_kilogram">kilogramos</string>
@@ -60,7 +72,18 @@
     <string name="unit_name_gallon">galones</string>
     <string name="unit_name_inch">pulgadas</string>
     <string name="unit_name_foot">pies</string>
+    <string name="unit_name_square_metre">metros cuadrados</string>
+    <string name="unit_name_square_foot">pies cuadrados</string>
+    <string name="unit_name_square_yard">yardas cuadradas</string>
+    <string name="unit_name_cubic_metre">metros cúbicos</string>
+    <string name="unit_name_cubic_foot">pies cúbicos</string>
+    <string name="unit_name_cubic_yard">yardas cúbicas</string>
     <string name="unit_name_piece">unidades</string>
+    <string name="unit_group_mass">Peso</string>
+    <string name="unit_group_volume">Volumen</string>
+    <string name="unit_group_length">Longitud</string>
+    <string name="unit_group_area">Superficie</string>
+    <string name="unit_group_count">Unidades</string>
 
     <string name="reset_action">Reiniciar</string>
     <string name="reset_action_description">Borrar todos los campos y empezar una nueva comparación</string>

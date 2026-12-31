@@ -31,9 +31,15 @@
     <string name="result_savings_per_lb">Save %1$s per lb vs %2$s</string>
     <string name="result_savings_per_gal">Save %1$s per gal vs %2$s</string>
     <string name="result_savings_per_ft">Save %1$s per ft vs %2$s</string>
+    <string name="result_savings_per_m2">Save %1$s per m² vs %2$s</string>
+    <string name="result_savings_per_sq_ft">Save %1$s per sq ft vs %2$s</string>
+    <string name="result_savings_per_sq_yd">Save %1$s per sq yd vs %2$s</string>
+    <string name="result_savings_per_m3">Save %1$s per m³ vs %2$s</string>
+    <string name="result_savings_per_cu_ft">Save %1$s per cu ft vs %2$s</string>
+    <string name="result_savings_per_cu_yd">Save %1$s per cu yd vs %2$s</string>
     <string name="result_savings_percent">%1$s%% less</string>
 
-    <string name="error_incompatible_units">Both offers must use the same kind of measure (weight, volume, length, or count).</string>
+    <string name="error_incompatible_units">Both offers must use the same kind of measure (weight, volume, length, area, or count).</string>
 
     <string name="unit_code_g">g</string>
     <string name="unit_code_kg">kg</string>
@@ -47,6 +53,12 @@
     <string name="unit_code_gal">gal</string>
     <string name="unit_code_in">in</string>
     <string name="unit_code_ft">ft</string>
+    <string name="unit_code_m2">m²</string>
+    <string name="unit_code_sq_ft">sq ft</string>
+    <string name="unit_code_sq_yd">sq yd</string>
+    <string name="unit_code_m3">m³</string>
+    <string name="unit_code_cu_ft">cu ft</string>
+    <string name="unit_code_cu_yd">cu yd</string>
     <string name="unit_code_pcs">pcs</string>
     <string name="unit_name_gram">grams</string>
     <string name="unit_name_kilogram">kilograms</string>
@@ -60,7 +72,18 @@
     <string name="unit_name_gallon">gallons</string>
     <string name="unit_name_inch">inches</string>
     <string name="unit_name_foot">feet</string>
+    <string name="unit_name_square_metre">square metres</string>
+    <string name="unit_name_square_foot">square feet</string>
+    <string name="unit_name_square_yard">square yards</string>
+    <string name="unit_name_cubic_metre">cubic metres</string>
+    <string name="unit_name_cubic_foot">cubic feet</string>
+    <string name="unit_name_cubic_yard">cubic yards</string>
     <string name="unit_name_piece">pieces</string>
+    <string name="unit_group_mass">Weight</string>
+    <string name="unit_group_volume">Volume</string>
+    <string name="unit_group_length">Length</string>
+    <string name="unit_group_area">Area</string>
+    <string name="unit_group_count">Count</string>
 
     <string name="reset_action">Reset</string>
     <string name="reset_action_description">Clear all fields and start a new comparison</string>

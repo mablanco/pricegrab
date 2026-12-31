@@ -198,6 +198,12 @@ private fun formatSavingsLine(
         DisplayUnit.Pound -> R.string.result_savings_per_lb
         DisplayUnit.Gallon -> R.string.result_savings_per_gal
         DisplayUnit.Foot -> R.string.result_savings_per_ft
+        DisplayUnit.SquareMetre -> R.string.result_savings_per_m2
+        DisplayUnit.SquareFoot -> R.string.result_savings_per_sq_ft
+        DisplayUnit.SquareYard -> R.string.result_savings_per_sq_yd
+        DisplayUnit.CubicMetre -> R.string.result_savings_per_m3
+        DisplayUnit.CubicFoot -> R.string.result_savings_per_cu_ft
+        DisplayUnit.CubicYard -> R.string.result_savings_per_cu_yd
     }
     return stringResource(templateRes, perUnitDelta, versusOfferTitle)
 }
