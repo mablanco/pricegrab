@@ -223,6 +223,71 @@ class CompareViewModelUnitsTest {
         assertTrue(restored.outcome is ComparisonOutcome.Winner)
     }
 
+    // ---- Feature 013: area and bulk volume units ------------------------------
+
+    @Test
+    fun readyWhenSquareMetresVsSquareFeet() {
+        val viewModel = CompareViewModel(SavedStateHandle())
+            .withOffers("45.90" to "2.2" to QuantityUnit.SquareMetre, "39.99" to "20" to QuantityUnit.SquareFoot)
+
+        val state = viewModel.state.value
+        assertFalse(state.incompatibleUnits)
+        assertEquals(0, (state.outcome as ComparisonOutcome.Winner).slotIndex)
+    }
+
+    @Test
+    fun readyWhenLitresVsCubicMetre() {
+        val viewModel = CompareViewModel(SavedStateHandle())
+            .withOffers("4.99" to "50" to QuantityUnit.Litre, "79" to "1" to QuantityUnit.CubicMetre)
+
+        val state = viewModel.state.value
+        assertFalse(state.incompatibleUnits)
+        assertEquals(1, (state.outcome as ComparisonOutcome.Winner).slotIndex)
+    }
+
+    @Test
+    fun incompatibleUnitsWhenAreaMixesWithAnyOtherKind() {
+        listOf(
+            QuantityUnit.SquareMetre to QuantityUnit.Metre,
+            QuantityUnit.SquareFoot to QuantityUnit.Kilogram,
+            QuantityUnit.SquareYard to QuantityUnit.Litre,
+            QuantityUnit.SquareMetre to QuantityUnit.Piece,
+            QuantityUnit.SquareFoot to QuantityUnit.CubicFoot,
+        ).forEach { (a, b) ->
+            val viewModel = CompareViewModel(SavedStateHandle())
+                .withOffers("1" to "1" to a, "2" to "1" to b)
+
+            val state = viewModel.state.value
+            assertTrue("$a vs $b", state.incompatibleUnits)
+            assertNull("$a vs $b", state.outcome)
+        }
+    }
+
+    @Test
+    fun resetReturnsAreaUnitsToGramAndUndoRestoresThem() {
+        val viewModel = CompareViewModel(SavedStateHandle())
+            .withOffers("9" to "9" to QuantityUnit.SquareFoot, "29.99" to "1" to QuantityUnit.SquareYard)
+
+        viewModel.resetComparison()
+        assertEquals(QuantityUnit.Gram, viewModel.state.value.offers[0].quantityUnit)
+
+        viewModel.undo()
+        assertEquals(QuantityUnit.SquareFoot, viewModel.state.value.offers[0].quantityUnit)
+        assertEquals(QuantityUnit.SquareYard, viewModel.state.value.offers[1].quantityUnit)
+    }
+
+    @Test
+    fun savedAreaUnitIsRestoredAfterProcessDeath() {
+        val handle = SavedStateHandle()
+        CompareViewModel(handle)
+            .withOffers("9" to "9" to QuantityUnit.SquareFoot, "29.99" to "1" to QuantityUnit.SquareYard)
+
+        val restored = CompareViewModel(handle).state.value
+        assertEquals(QuantityUnit.SquareFoot, restored.offers[0].quantityUnit)
+        assertEquals(QuantityUnit.SquareYard, restored.offers[1].quantityUnit)
+        assertTrue(restored.outcome is ComparisonOutcome.Winner)
+    }
+
     private fun CompareViewModel.withOffers(
         vararg offers: Pair<Pair<String, String>, QuantityUnit>,
     ): CompareViewModel = apply {

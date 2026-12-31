@@ -2,12 +2,15 @@ package com.mablanco.pricegrab.ui.compare
 
 import android.content.Context
 import androidx.annotation.StringRes
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -174,30 +177,84 @@ class CompareScreenUnitsTest {
     }
 
     @Test
-    fun unitMenuListsMetricThenUsUnitsThenPieces() {
+    fun flooringSquareMetresVsSquareFeetShowsPerSquareMetreSavings() {
+        enterOffer(0, "45.90", "2.2", R.string.unit_name_square_metre)
+        enterOffer(1, "39.99", "20", R.string.unit_name_square_foot)
+
+        val ctx = composeRule.activity
+        composeRule.onNodeWithText(ctx.winnerHeadline(0)).assertIsDisplayed()
+        composeRule.onNodeWithText(ctx.savingsLine(R.string.result_savings_per_m2, "0.658803", 1))
+            .assertIsDisplayed()
+        composeRule.onNodeWithText(ctx.getString(R.string.result_savings_percent, "3.1"))
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun concreteCubicYardVsCubicFeetShowsPerCubicYardSavings() {
+        enterOffer(0, "150", "1", R.string.unit_name_cubic_yard)
+        enterOffer(1, "5.98", "0.6", R.string.unit_name_cubic_foot)
+
+        val ctx = composeRule.activity
+        composeRule.onNodeWithText(ctx.winnerHeadline(0)).assertIsDisplayed()
+        composeRule.onNodeWithText(ctx.savingsLine(R.string.result_savings_per_cu_yd, "119.1", 1))
+            .assertIsDisplayed()
+        composeRule.onNodeWithText(ctx.getString(R.string.result_savings_percent, "44.3"))
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun unitMenuGroupsUnitsByKindUnderHeaders() {
         composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit").performClick()
         val ctx = composeRule.activity
-        val tops = listOf(
+        val rows = listOf(
+            "unit_group_mass",
             R.string.unit_name_gram,
             R.string.unit_name_kilogram,
-            R.string.unit_name_millilitre,
-            R.string.unit_name_litre,
-            R.string.unit_name_centimetre,
-            R.string.unit_name_metre,
             R.string.unit_name_ounce,
             R.string.unit_name_pound,
+            "unit_group_volume",
+            R.string.unit_name_millilitre,
+            R.string.unit_name_litre,
             R.string.unit_name_fluid_ounce,
             R.string.unit_name_gallon,
+            R.string.unit_name_cubic_metre,
+            R.string.unit_name_cubic_foot,
+            R.string.unit_name_cubic_yard,
+            "unit_group_length",
+            R.string.unit_name_centimetre,
+            R.string.unit_name_metre,
             R.string.unit_name_inch,
             R.string.unit_name_foot,
+            "unit_group_area",
+            R.string.unit_name_square_metre,
+            R.string.unit_name_square_foot,
+            R.string.unit_name_square_yard,
+            "unit_group_count",
             R.string.unit_name_piece,
-        ).map { nameRes ->
-            composeRule.onNodeWithContentDescription(ctx.getString(nameRes))
-                // boundsInRoot is clipped to the menu viewport; pcs sits below it.
-                .fetchSemanticsNode().positionInRoot.y
+        )
+        val tops = rows.map { row ->
+            val node = when (row) {
+                is String -> composeRule.onNodeWithTag(row)
+                else -> composeRule.onNodeWithContentDescription(ctx.getString(row as Int))
+            }
+            // boundsInRoot is clipped to the menu viewport; later rows sit below it.
+            node.fetchSemanticsNode().positionInRoot.y
         }
 
         assertEquals(tops.sorted(), tops)
+    }
+
+    @Test
+    fun tappingAGroupHeaderKeepsTheMenuOpenAndTheUnitUnchanged() {
+        val ctx = composeRule.activity
+        composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit").performClick()
+        composeRule.onNodeWithTag("unit_group_area").performScrollTo().performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithContentDescription(ctx.getString(R.string.unit_name_square_metre))
+            .assertIsDisplayed()
+        composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit")
+            .assert(hasText(ctx.getString(R.string.unit_code_g)))
     }
 
     private fun enterOffer(index: Int, price: String, quantity: String, @StringRes unitNameRes: Int) {

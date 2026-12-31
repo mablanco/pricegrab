@@ -98,4 +98,20 @@ class OfferTest {
         val inInches = Offer(BigDecimal("12"), BigDecimal("96"), QuantityUnit.Inch)
         assertEquals(0, inFeet.unitPrice.compareTo(inInches.unitPrice))
     }
+
+    @Test
+    fun `square feet and square metres normalize to the same base quantity`() {
+        // 20 sq ft = 1.8580608 m²
+        val inSquareFeet = Offer(BigDecimal("39.99"), BigDecimal("20"), QuantityUnit.SquareFoot)
+        val inSquareMetres = Offer(BigDecimal("39.99"), BigDecimal("1.8580608"), QuantityUnit.SquareMetre)
+        assertEquals(0, inSquareFeet.quantityInBaseUnits.compareTo(inSquareMetres.quantityInBaseUnits))
+        assertEquals(0, inSquareFeet.unitPrice.compareTo(inSquareMetres.unitPrice))
+    }
+
+    @Test
+    fun `cubic metre and a thousand litres normalize to the same base quantity`() {
+        val inCubicMetres = Offer(BigDecimal("79"), BigDecimal("1"), QuantityUnit.CubicMetre)
+        val inLitres = Offer(BigDecimal("79"), BigDecimal("1000"), QuantityUnit.Litre)
+        assertEquals(0, inCubicMetres.unitPrice.compareTo(inLitres.unitPrice))
+    }
 }

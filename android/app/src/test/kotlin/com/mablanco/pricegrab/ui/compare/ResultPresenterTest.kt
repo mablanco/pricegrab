@@ -216,6 +216,41 @@ class ResultPresenterTest {
         assertEquals("54.6", kilogramWins?.percentDelta)
     }
 
+    @Test
+    fun `area deltas are scaled by the exact area factors`() {
+        val outcome = winnerWithDelta(BigDecimal("0.0001"))
+        assertEquals("1", ResultPresenter.present(outcome, DisplayUnit.SquareMetre, enUs)?.perUnitDelta)
+        assertEquals("0.092903", ResultPresenter.present(outcome, DisplayUnit.SquareFoot, enUs)?.perUnitDelta)
+        assertEquals("0.836127", ResultPresenter.present(outcome, DisplayUnit.SquareYard, enUs)?.perUnitDelta)
+    }
+
+    @Test
+    fun `bulk volume deltas are scaled by the exact volume factors`() {
+        val outcome = winnerWithDelta(BigDecimal("0.000001"))
+        assertEquals("1", ResultPresenter.present(outcome, DisplayUnit.CubicMetre, enUs)?.perUnitDelta)
+        assertEquals("0.028317", ResultPresenter.present(outcome, DisplayUnit.CubicFoot, enUs)?.perUnitDelta)
+        assertEquals("0.764555", ResultPresenter.present(outcome, DisplayUnit.CubicYard, enUs)?.perUnitDelta)
+    }
+
+    @Test
+    fun `flooring and concrete render in the winner's display unit`() {
+        val flooring = presentCompared(
+            Offer(BigDecimal("45.90"), BigDecimal("2.2"), QuantityUnit.SquareMetre),
+            Offer(BigDecimal("39.99"), BigDecimal("20"), QuantityUnit.SquareFoot),
+            DisplayUnit.SquareMetre,
+        )
+        assertEquals("0.658803", flooring?.perUnitDelta)
+        assertEquals("3.1", flooring?.percentDelta)
+
+        val concrete = presentCompared(
+            Offer(BigDecimal("150"), BigDecimal("1"), QuantityUnit.CubicYard),
+            Offer(BigDecimal("5.98"), BigDecimal("0.6"), QuantityUnit.CubicFoot),
+            DisplayUnit.CubicYard,
+        )
+        assertEquals("119.1", concrete?.perUnitDelta)
+        assertEquals("44.3", concrete?.percentDelta)
+    }
+
     private fun winnerWithDelta(perUnitDelta: BigDecimal) = ComparisonOutcome.Winner(
         slotIndex = 1,
         secondSlotIndex = 0,

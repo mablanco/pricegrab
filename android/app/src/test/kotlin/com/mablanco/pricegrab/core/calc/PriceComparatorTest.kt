@@ -368,6 +368,74 @@ class PriceComparatorTest {
         assertEquals(2, winner.secondSlotIndex)
     }
 
+    // ---- Feature 013: area and bulk volume units ------------------------------
+
+    @Test
+    fun `flooring - square metres beat square feet`() {
+        val outcome = PriceComparator.compare(
+            a = offer("45.90", "2.2", QuantityUnit.SquareMetre),
+            b = offer("39.99", "20", QuantityUnit.SquareFoot),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(0, winner.slotIndex)
+        assertApprox("0.658803", winner.perUnitDelta.multiply(QuantityUnit.SquareMetre.toBaseMultiplier), "1e-6")
+        assertApprox("3.0610", winner.percentDelta, "1e-4")
+    }
+
+    @Test
+    fun `carpet - square metre beats square yard`() {
+        val outcome = PriceComparator.compare(
+            a = offer("29.99", "1", QuantityUnit.SquareYard),
+            b = offer("35", "1", QuantityUnit.SquareMetre),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(1, winner.slotIndex)
+        assertApprox("0.867741", winner.perUnitDelta.multiply(QuantityUnit.SquareMetre.toBaseMultiplier), "1e-6")
+        assertApprox("2.4193", winner.percentDelta, "1e-4")
+    }
+
+    @Test
+    fun `nine square feet and one square yard at the same price tie`() {
+        val outcome = PriceComparator.compare(
+            a = offer("9", "9", QuantityUnit.SquareFoot),
+            b = offer("9", "1", QuantityUnit.SquareYard),
+        )
+        assertEquals(ComparisonOutcome.Tie, outcome)
+    }
+
+    @Test
+    fun `mulch - cubic metre beats litre bags`() {
+        val outcome = PriceComparator.compare(
+            a = offer("4.99", "50", QuantityUnit.Litre),
+            b = offer("79", "1", QuantityUnit.CubicMetre),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(1, winner.slotIndex)
+        assertApprox("20.8", winner.perUnitDelta.multiply(QuantityUnit.CubicMetre.toBaseMultiplier), "1e-12")
+        assertApprox("20.8417", winner.percentDelta, "1e-4")
+    }
+
+    @Test
+    fun `concrete - cubic yard beats cubic foot bags`() {
+        val outcome = PriceComparator.compare(
+            a = offer("150", "1", QuantityUnit.CubicYard),
+            b = offer("5.98", "0.6", QuantityUnit.CubicFoot),
+        )
+        val winner = outcome as ComparisonOutcome.Winner
+        assertEquals(0, winner.slotIndex)
+        assertApprox("119.1", winner.perUnitDelta.multiply(QuantityUnit.CubicYard.toBaseMultiplier), "1e-12")
+        assertApprox("44.2586", winner.percentDelta, "1e-4")
+    }
+
+    @Test
+    fun `twenty-seven cubic feet and one cubic yard at the same price tie`() {
+        val outcome = PriceComparator.compare(
+            a = offer("54", "27", QuantityUnit.CubicFoot),
+            b = offer("54", "1", QuantityUnit.CubicYard),
+        )
+        assertEquals(ComparisonOutcome.Tie, outcome)
+    }
+
     // ---- Helpers -------------------------------------------------------------
 
     private fun offer(price: String, quantity: String, unit: QuantityUnit): Offer =
