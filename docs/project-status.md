@@ -10,7 +10,7 @@
 |-------|--------|
 | App version | **0.1.17** (`versionCode` **18**) |
 | Latest tag / Release | [`v0.1.17`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.17), tagged 2026-12-21 (previous: [`v0.1.16`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.16)) |
-| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/012-us-units` (shipped in 0.1.17; pick next via backlog) |
+| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/013-area-units` (planning, PR AZ) |
 | Distribution | **F-Droid Mode B** + **GitHub Releases**; **not** on Google Play |
 | F-Droid package | https://f-droid.org/packages/com.mablanco.pricegrab/ — **suggested 0.1.17** as of 2026-12-31 (also lists 0.1.16 / 0.1.13; 0.1.14 and 0.1.15 were never picked up; first publish was **v0.1.5**) |
 | Owner | Marco Antonio Blanco — chat in Spanish; engineering artifacts in English |
@@ -73,8 +73,9 @@ Global PR letter ledger lives in `specs/001-unit-price-comparison/tasks.md`.
 | toolchain | — | #69 | AH → v0.1.13 |
 | 0.1.16 hotfixes | — | AQ (Italian), AR (status bar) | AS → v0.1.16 |
 | 012 | AU | AV, AW (selector width) | AX → v0.1.17 |
+| 013 | AZ | BA | BB → v0.1.18 |
 
-Next free letter after **AY**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
+Next free letter after **BB** (BA and BB reserved for 013). Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
 
 **Version policy cue for agents**: When a later feature would warrant a
 **MINOR** bump (0.2.0+), **prompt Marco** before choosing the version —
@@ -120,7 +121,7 @@ Captured from `specs/*/spec.md` and `research.md` Out of Scope / deferred notes.
 ### Comparison & units
 - **4+ offers** — hard cap is 3; more needs list chrome / scroll redesign (`005`).
 - **Density conversion (g↔ml)** — never guess; keep incompatible-units error (`004`/`005`).
-- **Area and material-volume units** (sq ft, cu ft, cu yd, m², m³) — new measure kind; second half of issue #75 (`012` Out of Scope).
+- **Area and bulk volume units** (m², sq ft, sq yd, m³, cu ft, cu yd) — feature 013, issue #75.
 - **Currency symbol / FX** — bare decimals only (`001`/`004`).
 - **“How many will you buy?” N-input** — purchase-qty framing deferred (`001`).
 - **Remember last selected unit** — only if Marco asks (`004`).
