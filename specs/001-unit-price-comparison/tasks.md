@@ -637,6 +637,11 @@ en/es/it store descriptions, README, `docs/fdroid.md` +
 `docs/project-status.md`. No icon regen. Tag `v0.1.17` from `main`, then
 comment on issue #75.
 
+### PR AY — `docs/049-post-v0.1.17-sync` *(docs)*
+
+Record that F-Droid published 0.1.16 and 0.1.17 (`docs/fdroid.md` entries 20
+and 21, `docs/project-status.md`), and tick 012 T033 (comment on #75).
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo

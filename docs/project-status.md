@@ -2,17 +2,17 @@
 
 > Canonical agent/project memory for “where we are” and “what’s next”.
 > Keep this file current when shipping a release or parking a deferred idea.
-> Last updated: **2026-12-12** (release-prep **v0.1.17** / US customary units).
+> Last updated: **2026-12-31** (v0.1.17 tagged and published on F-Droid).
 
 ## Snapshot
 
 | Field | Value |
 |-------|--------|
 | App version | **0.1.17** (`versionCode` **18**) |
-| Latest tag / Release | Tag **`v0.1.17`** after merge of release-prep + tag from `main` (previous: [`v0.1.16`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.16)) |
-| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/012-us-units` (shipping in 0.1.17; pick next via backlog) |
+| Latest tag / Release | [`v0.1.17`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.17), tagged 2026-12-21 (previous: [`v0.1.16`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.16)) |
+| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/012-us-units` (shipped in 0.1.17; pick next via backlog) |
 | Distribution | **F-Droid Mode B** + **GitHub Releases**; **not** on Google Play |
-| F-Droid package | https://f-droid.org/packages/com.mablanco.pricegrab/ — **suggested 0.1.13** as of 2026-12-11, 0.1.14, 0.1.15 and 0.1.16 not picked up yet (also lists 0.1.12 / 0.1.11; first publish was **v0.1.5**) |
+| F-Droid package | https://f-droid.org/packages/com.mablanco.pricegrab/ — **suggested 0.1.17** as of 2026-12-31 (also lists 0.1.16 / 0.1.13; 0.1.14 and 0.1.15 were never picked up; first publish was **v0.1.5**) |
 | Owner | Marco Antonio Blanco — chat in Spanish; engineering artifacts in English |
 | Repo path | `~/Repos/PriceGrab/pricegrab` (git root). Parent `~/Repos/PriceGrab` holds keystore tooling + source art only. |
 | Cursor workspace | Prefer root `~/Repos/PriceGrab` (parent); always run git/Gradle/`gh` from `pricegrab/`. |
@@ -74,7 +74,7 @@ Global PR letter ledger lives in `specs/001-unit-price-comparison/tasks.md`.
 | 0.1.16 hotfixes | — | AQ (Italian), AR (status bar) | AS → v0.1.16 |
 | 012 | AU | AV, AW (selector width) | AX → v0.1.17 |
 
-Next free letter after **AX**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
+Next free letter after **AY**. Pattern: planning PR → impl PR → chore release-prep (version, changelogs, `docs/fdroid.md`, icons) → **tag from `main` after manual QA**.
 
 **Version policy cue for agents**: When a later feature would warrant a
 **MINOR** bump (0.2.0+), **prompt Marco** before choosing the version —
@@ -99,9 +99,9 @@ History (short): 0.86 → 0.82 → 0.76 → 0.72 scale; Y nudge planned ~−95 s
 1. **F-Droid v0.1.7 `not repro`** — fdroiddata still marks that build `disable: not repro`. **Do not re-tag 0.1.7.** Later tags (0.1.8+) are the recovery path. As of **2026-09-08**, the public index **suggestedVersionCode is 12 (0.1.11)** and also serves 0.1.9 / 0.1.8. If a new tag fails Mode B, investigate with `diffoscope` (`docs/fdroid.md`).
 2. **Constitution header** still has obsolete `TODO(PROJECT_SCAFFOLD)` (Android + GHA already shipped) — housekeeping only; do not invent new scaffold work.
 3. **GitHub Issues** — empty as of 2026-07-19; backlog lives here + Out of Scope sections in specs.
-4. **F-Droid pickup** — `v0.1.12` and `v0.1.13` (first Gradle 9 / AGP 9 build) both verified under Mode B; F-Droid published them about 5 and 3 days after tagging.
+4. **F-Droid pickup** — every tag since `v0.1.12` that F-Droid picked up verified under Mode B, a few days to a week after tagging. The bot adds only the latest tag it sees when it checks, so 0.1.14 and 0.1.15 (tagged close to 0.1.16) were skipped.
 5. **Signing secrets** — live only in the `release` GitHub Environment (deployment policy: `v*` tags). Repository-level `SIGNING_*` secrets were deleted on 2026-11-12 after v0.1.12 signed successfully from the environment. Keystore + passphrase are backed up outside the repo.
-6. **Tag `v0.1.17`** — after this release-prep merges to `main`; then comment on issue #75 (area units stay in the backlog). Watch F-Droid pick up 0.1.16 / 0.1.17; none since 0.1.13 has been picked up.
+6. **Issue #75** — open for the area and material-volume units (sq ft, cu ft, cu yd, m², m³); the US units shipped in 0.1.17.
 
 ## Next-feature cue (planning chat, 2026-07-19)
 
