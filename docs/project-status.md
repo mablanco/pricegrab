@@ -10,7 +10,7 @@
 |-------|--------|
 | App version | **0.1.17** (`versionCode` **18**) |
 | Latest tag / Release | [`v0.1.17`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.17), tagged 2026-12-21 (previous: [`v0.1.16`](https://github.com/mablanco/pricegrab/releases/tag/v0.1.16)) |
-| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/013-area-units` (planning, PR AZ) |
+| Active Spec Kit feature pointer | `.specify/feature.json` → `specs/013-area-units` (implementation, PR BA) |
 | Distribution | **F-Droid Mode B** + **GitHub Releases**; **not** on Google Play |
 | F-Droid package | https://f-droid.org/packages/com.mablanco.pricegrab/ — **suggested 0.1.17** as of 2026-12-31 (also lists 0.1.16 / 0.1.13; 0.1.14 and 0.1.15 were never picked up; first publish was **v0.1.5**) |
 | Owner | Marco Antonio Blanco — chat in Spanish; engineering artifacts in English |

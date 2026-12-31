@@ -652,6 +652,15 @@ Android source. Cadence: PR AZ → PR BA → PR BB (release cut, target
 **0.1.18**, possibly with the Russian translation from #98). See
 [`specs/013-area-units/`](../../specs/013-area-units/).
 
+### PR BA — `feat/050-area-units-impl` *(feature 013 — implementation)*
+
+m², sq ft, sq yd (new `Area` kind, base cm²) and m³, cu ft, cu yd (volume)
+with exact factors, each its own savings unit. The unit menu is grouped by
+kind under non-clickable heading rows. Strings in en, es (`pie²`, `pie³`)
+and it (`ft²`, `ft³`); the incompatible-units message names area. detekt
+ignores one-line `when` branches in its complexity count. JVM + instrumented
+tests.
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo

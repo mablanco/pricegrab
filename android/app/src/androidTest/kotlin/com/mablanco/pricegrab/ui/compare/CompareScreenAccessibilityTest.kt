@@ -2,6 +2,7 @@ package com.mablanco.pricegrab.ui.compare
 
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -229,5 +230,23 @@ class CompareScreenAccessibilityTest {
             ctx.offerName(0),
         )
         composeRule.onNodeWithTag("result").assert(hasContentDescriptionContaining(savings))
+    }
+
+    @Test
+    fun unitGroupHeadersAreHeadingsAndAreaUnitsAnnounceFullNames() {
+        val ctx = composeRule.activity
+        composeRule.onNodeWithTag("${TEST_TAG_OFFER_A}_unit").performClick()
+        listOf("unit_group_mass", "unit_group_volume", "unit_group_length", "unit_group_area", "unit_group_count")
+            .forEach { tag ->
+                composeRule.onNodeWithTag(tag)
+                    .performScrollTo()
+                    .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+                    .assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
+            }
+        listOf(R.string.unit_name_square_foot, R.string.unit_name_cubic_yard).forEach { nameRes ->
+            composeRule.onNodeWithContentDescription(ctx.getString(nameRes))
+                .performScrollTo()
+                .assertIsDisplayed()
+        }
     }
 }

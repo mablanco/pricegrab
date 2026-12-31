@@ -39,6 +39,13 @@ class LocalizedResourcesTest {
         assertEquals("once liquide", stringIn(Locale.forLanguageTag("it-IT"), R.string.unit_name_fluid_ounce))
     }
 
+    @Test
+    fun areaAndBulkVolumeStringsAreLocalized() {
+        assertEquals("pie²", stringIn(Locale.forLanguageTag("es-ES"), R.string.unit_code_sq_ft))
+        assertEquals("Superficie", stringIn(Locale.forLanguageTag("es-ES"), R.string.unit_group_area))
+        assertEquals("ft³", stringIn(Locale.forLanguageTag("it-IT"), R.string.unit_code_cu_ft))
+    }
+
     private fun addOfferIn(locale: Locale): String = stringIn(locale, R.string.add_offer)
 
     private fun stringIn(locale: Locale, resId: Int): String {

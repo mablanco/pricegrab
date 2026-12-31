@@ -8,5 +8,6 @@ enum class Dimension {
     Mass,
     Volume,
     Length,
+    Area,
     Count,
 }

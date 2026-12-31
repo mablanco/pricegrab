@@ -91,4 +91,19 @@ class CompareScreenIncompatibleUnitsTest {
         composeRule.onNodeWithText(ctx.winnerHeadline(0)).assertDoesNotExist()
         composeRule.onNodeWithText(ctx.winnerHeadline(1)).assertDoesNotExist()
     }
+
+    @Test
+    fun squareMetreVsMetreShowsErrorNamingArea() {
+        composeRule.onNodeWithTag("offerA_price").performTextInput("45.90")
+        composeRule.onNodeWithTag("offerA_quantity").performTextInput("2")
+        composeRule.selectUnit("${TEST_TAG_OFFER_A}_unit", R.string.unit_name_square_metre)
+        composeRule.onNodeWithTag("offerB_price").performTextInput("10")
+        composeRule.onNodeWithTag("offerB_quantity").performTextInput("1")
+        composeRule.selectUnit("${TEST_TAG_OFFER_B}_unit", R.string.unit_name_metre)
+
+        val ctx = composeRule.activity
+        composeRule.onNodeWithText(ctx.getString(R.string.error_incompatible_units)).assertIsDisplayed()
+        composeRule.onNodeWithText(ctx.winnerHeadline(0)).assertDoesNotExist()
+        composeRule.onNodeWithText(ctx.winnerHeadline(1)).assertDoesNotExist()
+    }
 }

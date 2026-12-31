@@ -9,6 +9,10 @@ build:
   maxIssues: 0
 
 complexity:
+  CyclomaticComplexMethod:
+    # One-line `when` branches that map each unit to its string resource
+    # are a lookup table, not branching logic; they grow with every unit.
+    ignoreSimpleWhenEntries: true
   LongMethod:
     threshold: 60 # ViewModels can legitimately grow a bit.
   LongParameterList:
