@@ -642,6 +642,16 @@ comment on issue #75.
 Record that F-Droid published 0.1.16 and 0.1.17 (`docs/fdroid.md` entries 20
 and 21, `docs/project-status.md`), and tick 012 T033 (comment on #75).
 
+### PR AZ — `013-area-units` *(feature 013 — planning only)*
+
+Spec + plan + research + data-model + contracts + quickstart + tasks for
+area units (m², sq ft, sq yd) and bulk volume units (m³, cu ft, cu yd), the
+rest of [#75](https://github.com/mablanco/pricegrab/issues/75). Each new unit
+is its own savings unit; the unit menu is grouped by kind with headers. No
+Android source. Cadence: PR AZ → PR BA → PR BB (release cut, target
+**0.1.18**, possibly with the Russian translation from #98). See
+[`specs/013-area-units/`](../../specs/013-area-units/).
+
 ### Notes
 
 - Each PR must keep the main branch green (lint, detekt, unit tests, JaCoCo
