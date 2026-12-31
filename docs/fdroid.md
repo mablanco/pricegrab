@@ -447,15 +447,19 @@ What it took to get to the current state, in chronological order:
     bumps to `0.1.16` / `versionCode` 17 and en/es changelogs for code 17.
     No icon regen, no new persisted state. Same signing key, same Mode B
     contract. Outcome: tagged 2026-12-12 and verified (versionCode 17,
-    same signing certificate, Italian strings in the APK). F-Droid pickup
-    pending as of 2026-12-12.
+    same signing certificate, Italian strings in the APK). The F-Droid bot
+    added it to fdroiddata on 2026-12-12; published under Mode B by
+    2026-12-21. fdroiddata never got 0.1.14 or 0.1.15: the bot only adds the
+    latest tag it sees when it checks.
 21. **Upstream playbook sync for v0.1.17** (2026-12-12): feature 012, US
     customary units (oz, lb, fl oz, gal, in, ft; #93) and a unit selector
     that grows with large font sizes (#94). This PR AX bumps to `0.1.17` /
     `versionCode` 18, adds en/es/it changelogs for code 18 and mentions the
     US units in the en/es/it descriptions. No icon regen, no new persisted
     state (units are saved by enum name). Same signing key, same Mode B
-    contract.
+    contract. Outcome: tagged 2026-12-21 and verified (versionCode 18, same
+    signing certificate, US unit strings in the APK); published under Mode B
+    by 2026-12-31.
 
 The byte-for-byte reproducibility verification for the **first**
 publication happened on F-Droid's main build farm via `fdroid publish`

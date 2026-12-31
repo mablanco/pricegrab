@@ -223,7 +223,7 @@ fits at 200%.
       feature list; `docs/fdroid.md` history + twin metadata;
       `docs/project-status.md` (shipped row 012, versionCode map, cadence
       row, backlog); ledger entries AV / AW.
-- [ ] T033 After the `v0.1.17` tag: comment on issue #75 that oz, lb,
+- [x] T033 After the `v0.1.17` tag: comment on issue #75 that oz, lb,
       fl oz, gal, in and ft shipped and that area units (sq ft, cu ft,
       cu yd, m², m³) are a separate feature.
 
