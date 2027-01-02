@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PriceGrab</string>
+
+    <string name="compare_heading">Сравнить варианты</string>
+    <string name="offer_title">Вариант %1$s</string>
+    <string name="price_label">Цена</string>
+    <string name="field_label_with_currency">%1$s (%2$s)</string>
+    <string name="quantity_label">Количество</string>
+
+    <string name="cd_price_field">Цена: %1$s</string>
+    <string name="cd_quantity_field">Количество: %1$s</string>
+    <string name="cd_quantity_unit">Единица измерения для %1$s</string>
+    <string name="cd_add_offer">Добавить вариант</string>
+    <string name="cd_remove_offer">Удалить %1$s</string>
+    <string name="add_offer">Добавить вариант</string>
+
+    <string name="error_not_a_number">Укажите число</string>
+    <string name="error_negative_price">Цена должна быть не меньше нуля</string>
+    <string name="error_non_positive_quantity">Количество должно быть больше нуля</string>
+
+    <string name="result_placeholder">Укажите варианты, чтобы узнать, какой дешевле</string>
+
+    <string name="result_winner">%1$s дешевле</string>
+    <string name="result_tied">Цена за единицу одинаковая</string>
+    <string name="result_savings">Дешевле на %1$s за единицу, чем %2$s</string>
+    <string name="result_savings_per_kg">Дешевле на %1$s за килограмм, чем %2$s</string>
+    <string name="result_savings_per_L">Дешевле на %1$s за литр, чем %2$s</string>
+    <string name="result_savings_per_m">Дешевле на %1$s за метр, чем %2$s</string>
+    <string name="result_savings_per_piece">Дешевле на %1$s за штуку, чем %2$s</string>
+    <string name="result_savings_per_lb">Дешевле на %1$s за фунт, чем %2$s</string>
+    <string name="result_savings_per_gal">Дешевле на %1$s за галлон, чем %2$s</string>
+    <string name="result_savings_per_ft">Дешевле на %1$s за фут, чем %2$s</string>
+    <string name="result_savings_percent">на %1$s%% меньше</string>
+
+    <string name="error_incompatible_units">Укажите одинаковый тип единиц для всех вариантов (массу, объём, длину или количество)</string>
+
+    <string name="unit_code_g">г</string>
+    <string name="unit_code_kg">кг</string>
+    <string name="unit_code_ml">мл</string>
+    <string name="unit_code_L">л</string>
+    <string name="unit_code_cm">см</string>
+    <string name="unit_code_m">м</string>
+    <string name="unit_code_oz">унц.</string>
+    <string name="unit_code_lb">фн.</string>
+    <string name="unit_code_fl_oz">жидк. унц.</string>
+    <string name="unit_code_gal">гал.</string>
+    <string name="unit_code_in">дм</string>
+    <string name="unit_code_ft">фт</string>
+    <string name="unit_code_pcs">шт.</string>
+    <string name="unit_name_gram">граммы</string>
+    <string name="unit_name_kilogram">килограммы</string>
+    <string name="unit_name_millilitre">миллилитры</string>
+    <string name="unit_name_litre">литры</string>
+    <string name="unit_name_centimetre">сантиметры</string>
+    <string name="unit_name_metre">метры</string>
+    <string name="unit_name_ounce">унции</string>
+    <string name="unit_name_pound">фунты</string>
+    <string name="unit_name_fluid_ounce">жидкие унции</string>
+    <string name="unit_name_gallon">галлоны</string>
+    <string name="unit_name_inch">дюймы</string>
+    <string name="unit_name_foot">футы</string>
+    <string name="unit_name_piece">штуки</string>
+
+    <string name="reset_action">Сброс</string>
+    <string name="reset_action_description">Очищает все поля</string>
+    <string name="comparison_cleared">Сравнение очищено</string>
+    <string name="offer_removed">%1$s удалён</string>
+    <string name="undo_action">Отменить</string>
+    <string name="reset_announcement">Сброс сравнения</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_open_description">Открыть настройки</string>
+    <string name="settings_back_description">Вернуться к сравнению</string>
+    <string name="settings_theme_section">Внешний вид</string>
+    <string name="settings_theme_system">Системная тема</string>
+    <string name="settings_theme_light">Светлая тема</string>
+    <string name="settings_theme_dark">Тёмная тема</string>
+    <string name="settings_theme_selected">Выбрана</string>
+    <string name="settings_theme_unselected">Не выбрана</string>
+    <string name="settings_material_you_title">Material You</string>
+    <string name="settings_material_you_description">Использует цвета ваших обоев</string>
+    <string name="settings_material_you_unavailable">Недоступно на этом устройстве</string>
+    <string name="settings_material_you_on">Вкл</string>
+    <string name="settings_material_you_off">Выкл</string>
+    <string name="settings_currency_section">Валюта</string>
+    <string name="settings_currency_automatic">Автоматически (%1$s)</string>
+    <string name="settings_currency_automatic_none">Автоматически (без символа)</string>
+    <string name="settings_currency_custom">Своя валюта</string>
+    <string name="settings_currency_symbol_label">Символ</string>
+    <string name="settings_currency_symbol_hint">Оставьте пустым, чтобы скрыть символ</string>
+</resources>
